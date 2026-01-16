@@ -1,8 +1,10 @@
 {
-  "extends": "@repo/config/typescript/react",
+  "extends": "@daymark/config/typescript/react",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src"
+    "paths": {
+      "@daymark/core": ["../../packages/core/src/index.ts"]
+    }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]

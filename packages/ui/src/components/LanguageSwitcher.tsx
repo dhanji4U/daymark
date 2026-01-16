@@ -5,7 +5,7 @@ import {
     changeLanguage,
     getCurrentLanguage,
     type SupportedLanguage,
-} from "@repo/core/i18n";
+} from "@daymark/core";
 
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
     en: "English",
@@ -37,7 +37,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
             onChange={handleChange}
             className={cn(
                 "rounded-lg border bg-background px-3 py-2 text-sm font-medium transition-colors",
-                "focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+                "focus:outline-none focus:outline-2 focus:outline-offset-2 focus:outline-ring",
                 "hover:bg-accent",
                 className
             )}

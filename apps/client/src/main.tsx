@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { initI18n } from "@repo/core/i18n";
+import { initI18n } from "@daymark/core";
 import App from "./App";
 import "./styles/globals.css";
 

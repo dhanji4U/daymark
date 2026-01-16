@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useTranslation } from "@repo/core/i18n";
+import { useTranslation, activityRepository, type Activity } from "@daymark/core";
 import {
     ResponsiveNav,
     Heatmap,
@@ -7,7 +7,7 @@ import {
     LanguageSwitcher,
     type NavItem,
     type HeatmapData,
-} from "@repo/ui";
+} from "@daymark/ui";
 
 // Icons as simple SVG components
 const HomeIcon = () => (
@@ -33,33 +33,41 @@ const SettingsIcon = () => (
     </svg>
 );
 
-// Generate sample heatmap data
-function generateSampleData(): HeatmapData[] {
-    const data: HeatmapData[] = [];
-    const today = new Date();
-
-    for (let i = 365; i >= 0; i--) {
-        const date = new Date(today);
-        date.setDate(date.getDate() - i);
-        const dateStr = date.toISOString().split("T")[0];
-
-        if (dateStr) {
-            // Random activity with some days having no activity
-            const hasActivity = Math.random() > 0.3;
-            data.push({
-                date: dateStr,
-                count: hasActivity ? Math.floor(Math.random() * 10) : 0,
-            });
-        }
-    }
-
-    return data;
-}
-
 const App: React.FC = () => {
     const { t } = useTranslation();
     const [activeItem, setActiveItem] = React.useState("home");
-    const [heatmapData] = React.useState(generateSampleData);
+    const [heatmapData, setHeatmapData] = React.useState<HeatmapData[]>([]);
+
+    // Load heatmap data on mount
+    React.useEffect(() => {
+        // Initialize DB and load data
+        activityRepository.init().then(() => {
+            loadHeatmap();
+        });
+    }, []);
+
+    const loadHeatmap = async () => {
+        try {
+            const activities = await activityRepository.getHeatmapData();
+            setHeatmapData(activities);
+        } catch (error) {
+            console.error("Failed to load heatmap:", error);
+        }
+    };
+
+    const handleLogActivity = async () => {
+        try {
+            const today = new Date().toISOString().split("T")[0];
+            if (!today) return;
+
+            // Allow multiple logs per day (incrementing) or just set to 1 for MVP
+            // For this MVP, we'll just log an activity count of 5 for today
+            await activityRepository.save(today, 5);
+            await loadHeatmap(); // Refresh data
+        } catch (error) {
+            console.error("Failed to log activity:", error);
+        }
+    };
 
     const navItems: NavItem[] = [
         { id: "home", label: t("nav.home"), icon: <HomeIcon /> },
@@ -68,7 +76,7 @@ const App: React.FC = () => {
     ];
 
     const header = (
-        <h1 className="text-xl font-bold bg-gradient-to-r from-emerald-500 to-teal-600 bg-clip-text text-transparent">
+        <h1 className="text-xl font-bold bg-linear-to-r from-emerald-500 to-teal-600 bg-clip-text text-transparent">
             Daymark
         </h1>
     );
@@ -101,26 +109,29 @@ const App: React.FC = () => {
                                 <h3 className="text-sm font-medium text-muted-foreground">
                                     Total Days
                                 </h3>
-                                <p className="mt-2 text-3xl font-bold">365</p>
+                                <p className="mt-2 text-3xl font-bold">{heatmapData.length}</p>
                             </div>
                             <div className="rounded-xl border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
                                 <h3 className="text-sm font-medium text-muted-foreground">
                                     Current Streak
                                 </h3>
-                                <p className="mt-2 text-3xl font-bold text-emerald-500">14</p>
+                                <p className="mt-2 text-3xl font-bold text-emerald-500">
+                                    {/* Placeholder for streak calc logic */}
+                                    {heatmapData.length > 0 ? "Active" : "0"}
+                                </p>
                             </div>
                             <div className="rounded-xl border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
                                 <h3 className="text-sm font-medium text-muted-foreground">
                                     Best Streak
                                 </h3>
-                                <p className="mt-2 text-3xl font-bold">42</p>
+                                <p className="mt-2 text-3xl font-bold">-</p>
                             </div>
                         </div>
 
                         {/* Action Buttons */}
                         <div className="flex flex-wrap gap-3">
-                            <Button size="lg">Log Today's Activity</Button>
-                            <Button variant="outline" size="lg">
+                            <Button size="lg" onClick={handleLogActivity}>Log Today's Activity</Button>
+                            <Button variant="outline" size="lg" onClick={() => setActiveItem('activity')}>
                                 View History
                             </Button>
                         </div>
@@ -139,7 +150,13 @@ const App: React.FC = () => {
                         </div>
 
                         <div className="rounded-xl border bg-card p-6 shadow-sm overflow-x-auto">
-                            <Heatmap data={heatmapData} />
+                            {heatmapData.length > 0 ? (
+                                <Heatmap data={heatmapData} />
+                            ) : (
+                                <div className="py-8 text-center text-muted-foreground">
+                                    {t("activity.noData")}
+                                </div>
+                            )}
                         </div>
                     </div>
                 )}

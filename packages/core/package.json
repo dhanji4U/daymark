@@ -1,5 +1,5 @@
 {
-    "name": "@repo/core",
+    "name": "@daymark/core",
     "version": "0.0.0",
     "private": true,
     "type": "module",
@@ -17,6 +17,14 @@
         "./utils": {
             "types": "./dist/utils/index.d.ts",
             "import": "./dist/utils/index.js"
+        },
+        "./models/activity": {
+            "types": "./dist/models/activity.d.ts",
+            "import": "./dist/models/activity.js"
+        },
+        "./repositories/activity-repository": {
+            "types": "./dist/repositories/activity-repository.d.ts",
+            "import": "./dist/repositories/activity-repository.js"
         }
     },
     "scripts": {
@@ -25,17 +33,18 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
+        "@tauri-apps/plugin-sql": "^2.2.0",
         "i18next": "^24.2.0",
         "react-i18next": "^15.2.0"
     },
     "devDependencies": {
-        "@repo/config": "workspace:*",
+        "@daymark/config": "workspace:*",
         "@types/react": "^19.0.0",
-        "react": "^19.0.0",
+        "react": "^19.2.3",
         "tsup": "^8.3.0",
         "typescript": "^5.7.0"
     },
     "peerDependencies": {
-        "react": "^18.0.0 || ^19.0.0"
+        "react": "^19.0.0"
     }
 }

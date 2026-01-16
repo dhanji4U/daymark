@@ -1,5 +1,5 @@
 {
-  "extends": "@repo/config/typescript",
+  "extends": "@daymark/config/typescript",
   "compilerOptions": {
     "outDir": "./dist",
     "rootDir": "./src",
