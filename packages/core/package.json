@@ -1,0 +1,41 @@
+{
+    "name": "@repo/core",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./i18n": {
+            "types": "./dist/i18n/index.d.ts",
+            "import": "./dist/i18n/index.js"
+        },
+        "./utils": {
+            "types": "./dist/utils/index.d.ts",
+            "import": "./dist/utils/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "i18next": "^24.2.0",
+        "react-i18next": "^15.2.0"
+    },
+    "devDependencies": {
+        "@repo/config": "workspace:*",
+        "@types/react": "^19.0.0",
+        "react": "^19.0.0",
+        "tsup": "^8.3.0",
+        "typescript": "^5.7.0"
+    },
+    "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+    }
+}
