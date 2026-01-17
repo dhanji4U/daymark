@@ -1,0 +1,10 @@
+{
+  "name": "@daymark/typescript-config",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./base.json": "./base.json",
+    "./next.json": "./next.json",
+    "./vite-react.json": "./vite-react.json"
+  }
+}

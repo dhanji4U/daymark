@@ -1,18 +1,16 @@
 {
   "name": "daymark",
   "private": true,
-  "packageManager": "pnpm@9.15.0",
+  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "turbo dev",
-    "build": "turbo build",
-    "lint": "turbo lint",
-    "typecheck": "turbo typecheck",
-    "clean": "turbo clean && rm -rf node_modules",
-    "desktop:dev": "pnpm --filter @daymark/client dev",
-    "desktop:tauri": "pnpm --filter @daymark/client tauri dev"
+    "dev": "turbo dev"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.28.0",
   "devDependencies": {
-    "turbo": "^2.3.0",
-    "typescript": "^5.7.0"
+    "turbo": "^2.7.5"
   }
 }
