@@ -4,7 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "turbo dev"
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "clean": "turbo clean && rimraf node_modules",
+    "desktop:dev": "pnpm --filter @daymark/client dev",
+    "desktop:tauri": "pnpm --filter @daymark/client tauri dev"
   },
   "keywords": [],
   "author": "",

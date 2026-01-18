@@ -1,0 +1,4 @@
+@import "@daymark/ui/theme";
+
+/* Tell Tailwind to scan your shared components for classes */
+@source "../../../packages/ui/src";
