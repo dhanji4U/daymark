@@ -1,9 +1,12 @@
-import React from 'react'
+import TaskList from "./TaskList";
 
-const Task = () => {
+export function TaskPage() {
     return (
-        <div>Task</div>
+        <div>
+            <TaskList />
+        </div>
     )
 }
 
-export default Task
+
+export default TaskPage

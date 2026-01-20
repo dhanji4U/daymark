@@ -4,6 +4,7 @@ import { MainLayout } from "./layouts";
 
 const DashboardPage = lazy(() => import("./pages/dashboard"));
 const TaskPage = lazy(() => import("./pages/task"));
+const NotFoundPage = lazy(() => import("./pages/NotFound").then(module => ({ default: module.NotFound })));
 
 const router = createBrowserRouter([
     {
@@ -11,9 +12,10 @@ const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
             { path: "/", element: <DashboardPage /> },
-            { path: "/task", element: <TaskPage /> },
+            { path: "/tasks", element: <TaskPage /> },
         ]
     },
+    { path: "*", element: <NotFoundPage /> }
 ]);
 
 export function AppRouter() {

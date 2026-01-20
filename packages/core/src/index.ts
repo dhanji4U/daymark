@@ -1,0 +1,9 @@
+export interface Task {
+    id: string;
+    description: string;
+    completed: boolean;
+    date: string; // ISO Date string YYYY-MM-DD
+    createdAt: number; // Timestamp
+}
+
+export type TaskStatus = 'active' | 'completed' | 'archived';

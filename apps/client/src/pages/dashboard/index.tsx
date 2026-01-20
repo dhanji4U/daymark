@@ -1,14 +1,41 @@
-import React from 'react'
-import { Button } from "@daymark/ui";
+import { ActivityOverview, DailySnapshot, StatCard } from "./components";
 
 const Dashboard = () => {
     return (
-        <div>
-            <h1>Dashboard</h1>
+        <div className="space-y-8 animate-in fade-in duration-500">
+            {/* 1. Daily Snapshot (Hero) */}
+            <DailySnapshot />
 
-            <Button type="button" className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Hello</Button>
+            {/* 2. Key Metrics Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <StatCard
+                    label="Current Streak"
+                    value="12"
+                    subtext="days"
+                    className="md:col-span-1"
+                />
+                <StatCard
+                    label="Total Days"
+                    value="48"
+                    className="md:col-span-1"
+                />
+                <StatCard
+                    label="Completion Rate"
+                    value="94%"
+                    subtext="last 30 days"
+                    className="md:col-span-1"
+                />
+                <StatCard
+                    label="Tasks Completed"
+                    value="142"
+                    className="md:col-span-1"
+                />
+            </div>
+
+            {/* 3. Consistency (Heatmap) */}
+            <ActivityOverview />
         </div>
-    )
-}
+    );
+};
 
-export default Dashboard
+export default Dashboard;

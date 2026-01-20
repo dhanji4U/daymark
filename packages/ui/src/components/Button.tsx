@@ -5,7 +5,7 @@ import { cn } from "../lib/utils";
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     asChild?: boolean;
     variant?: "primary" | "secondary" | "outline" | "ghost" | "destructive";
-    size?: "sm" | "md" | "lg";
+    size?: "sm" | "md" | "lg" | "icon";
     loading?: boolean;
     ref?: React.Ref<HTMLButtonElement>;
 }
@@ -21,7 +21,7 @@ export const Button = ({
     children,
     ...props
 }: ButtonProps) => {
-    const Comp = asChild ? Slot : "button";
+
 
     const baseStyles = [
         "inline-flex items-center justify-center gap-2 cursor-pointer",
@@ -43,10 +43,23 @@ export const Button = ({
         sm: "h-8 px-3 text-sm",
         md: "h-10 px-4 text-sm",
         lg: "h-12 px-6 text-base",
+        icon: "h-10 w-10 p-0",
     };
 
+    if (asChild) {
+        return (
+            <Slot
+                className={cn(baseStyles, variants[variant], sizes[size], className)}
+                ref={ref}
+                {...props}
+            >
+                {children}
+            </Slot>
+        );
+    }
+
     return (
-        <Comp
+        <button
             className={cn(baseStyles, variants[variant], sizes[size], className)}
             ref={ref}
             disabled={disabled || loading}
@@ -75,6 +88,6 @@ export const Button = ({
                 </svg>
             )}
             {children}
-        </Comp>
+        </button>
     );
 };
