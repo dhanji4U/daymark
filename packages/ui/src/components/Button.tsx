@@ -1,93 +1,64 @@
-import { Slot } from "@radix-ui/react-slot";
-import { ButtonHTMLAttributes } from "react";
-import { cn } from "../lib/utils";
+import React from 'react';
+import { composeRenderProps, Button as RACButton, ButtonProps as RACButtonProps } from 'react-aria-components';
+import { tv } from 'tailwind-variants';
+import { focusRing } from '../lib/utils';
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-    asChild?: boolean;
-    variant?: "primary" | "secondary" | "outline" | "ghost" | "destructive";
-    size?: "sm" | "md" | "lg" | "icon";
-    loading?: boolean;
-    ref?: React.Ref<HTMLButtonElement>;
+export interface ButtonProps extends RACButtonProps {
+  /** @default 'primary' */
+  variant?: 'primary' | 'secondary' | 'destructive' | 'quiet'
 }
 
-export const Button = ({
-    className = "",
-    asChild = false,
-    size = "md",
-    variant = "primary",
-    loading = false,
-    disabled,
-    ref,
-    children,
-    ...props
-}: ButtonProps) => {
-
-
-    const baseStyles = [
-        "inline-flex items-center justify-center gap-2 cursor-pointer",
-        "font-medium rounded-md",
-        "transition-colors duration-200",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        "disabled:pointer-events-none disabled:opacity-50",
-    ].join(" ");
-
-    const variants = {
-        primary: "bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700",
-        secondary: "bg-neutral-800 text-foreground hover:bg-neutral-700 active:bg-neutral-600",
-        outline: "border border-border bg-transparent text-foreground hover:bg-surface-raised active:bg-surface-overlay",
-        ghost: "bg-transparent text-foreground hover:bg-surface-raised active:bg-surface-overlay",
-        destructive: "bg-error-500 text-white hover:bg-error-600 active:bg-error-700",
-    };
-
-    const sizes = {
-        sm: "h-8 px-3 text-sm",
-        md: "h-10 px-4 text-sm",
-        lg: "h-12 px-6 text-base",
-        icon: "h-10 w-10 p-0",
-    };
-
-    if (asChild) {
-        return (
-            <Slot
-                className={cn(baseStyles, variants[variant], sizes[size], className)}
-                ref={ref}
-                {...props}
-            >
-                {children}
-            </Slot>
-        );
+let button = tv({
+  extend: focusRing,
+  base: 'relative inline-flex items-center justify-center gap-2 border border-transparent h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-body text-sm text-center transition rounded-lg cursor-default [-webkit-tap-highlight-color:transparent]',
+  variants: {
+    variant: {
+      primary: 'bg-brand-500 hover:bg-brand-600 pressed:bg-brand-700 text-white',
+      secondary: 'border-border bg-surface-raised hover:bg-surface-overlay pressed:bg-neutral-700 text-foreground',
+      destructive: 'bg-error-600 hover:bg-error-700 pressed:bg-error-800 text-white',
+      quiet: 'border-0 bg-transparent hover:bg-surface-raised pressed:bg-surface-overlay text-foreground'
+    },
+    isDisabled: {
+      true: 'border-transparent bg-surface-raised text-foreground-subtle forced-colors:text-[GrayText]'
+    },
+    isPending: {
+      true: 'text-transparent'
     }
+  },
+  defaultVariants: {
+    variant: 'primary'
+  },
+  compoundVariants: [
+    {
+      variant: 'quiet',
+      isDisabled: true,
+      class: 'bg-transparent'
+    }
+  ]
+});
 
-    return (
-        <button
-            className={cn(baseStyles, variants[variant], sizes[size], className)}
-            ref={ref}
-            disabled={disabled || loading}
-            {...props}
-        >
-            {loading && (
-                <svg
-                    className="animate-spin h-4 w-4"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                >
-                    <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                    />
-                    <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                    />
-                </svg>
-            )}
-            {children}
-        </button>
-    );
-};
+export function Button(props: ButtonProps) {
+  return (
+    <RACButton
+      {...props}
+      className={composeRenderProps(
+        props.className,
+        (className, renderProps) => button({ ...renderProps, variant: props.variant, className })
+      )}
+    >
+      {composeRenderProps(props.children, (children, { isPending }) => (
+        <>
+          {children}
+          {isPending && (
+            <span aria-hidden className="flex absolute inset-0 justify-center items-center">
+              <svg className="w-4 h-4 text-white animate-spin" viewBox="0 0 24 24" stroke={props.variant === 'secondary' || props.variant === 'quiet' ? 'currentColor' : 'white'}>
+                <circle cx="12" cy="12" r="10" strokeWidth="4" fill="none" className="opacity-25" />
+                <circle cx="12" cy="12" r="10" strokeWidth="4" strokeLinecap="round" fill="none" pathLength="100" strokeDasharray="60 140" strokeDashoffset="0" />
+              </svg>
+            </span>
+          )}
+        </>
+      ))}
+    </RACButton>
+  );
+}

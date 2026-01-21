@@ -1,5 +1,6 @@
+import React from 'react';
 import { ActivityCalendar, ThemeInput, Activity } from 'react-activity-calendar';
-import { Tooltip } from '../Tooltip';
+import { Tooltip, tooltipProps } from '../Tooltip';
 
 export interface HeatmapData {
     date: string;
@@ -11,26 +12,33 @@ interface ActivityHeatmapProps {
     data: HeatmapData[];
     theme?: ThemeInput;
     loading?: boolean;
-    showWeekdayLabels?: boolean;
     showMonthLabels?: boolean;
 }
 
+// Theme using CSS variables from design system
+// Level 0: surface-raised, Level 1-4: brand shades (success-like green tones)
 const defaultTheme: ThemeInput = {
-    dark: ['#1a1a2e', '#2d4a3e', '#3d6b4f', '#4d8c5f', '#5dad6f'],
+    dark: [
+        'var(--color-surface-raised)',      // Level 0 - empty
+        'var(--color-success-700)',          // Level 1
+        'var(--color-success-600)',          // Level 2
+        'var(--color-success-500)',          // Level 3
+        'var(--color-success-400)',          // Level 4 - most active
+    ],
 };
+
+const TOOLTIP_ID = 'activity-heatmap-tooltip';
 
 /**
  * Activity Heatmap component similar to GitHub's contribution graph.
- * Uses react-activity-calendar with custom tooltips.
+ * Uses react-activity-calendar with react-tooltip for tooltips.
  */
 export const ActivityHeatmap = ({
     data,
     theme = defaultTheme,
     loading = false,
-    showWeekdayLabels = true,
     showMonthLabels = true,
 }: ActivityHeatmapProps) => {
-
     const formatTooltip = (activity: Activity): string => {
         const date = new Date(activity.date);
         const formattedDate = date.toLocaleDateString('en-US', {
@@ -49,28 +57,32 @@ export const ActivityHeatmap = ({
     };
 
     return (
-        <ActivityCalendar
-            data={data}
-            theme={theme}
-            loading={loading}
-            showWeekdayLabels={showWeekdayLabels}
-            labels={{
-                months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-                legend: {
-                    less: 'Less',
-                    more: 'More',
-                },
-            }}
-            renderBlock={(block, activity) => (
-                <Tooltip content={formatTooltip(activity)} side="top" delayDuration={100}>
-                    {block}
-                </Tooltip>
-            )}
-            style={{
-                color: 'var(--color-foreground-muted)',
-                fontSize: '12px',
-            }}
-        />
+        <>
+            <ActivityCalendar
+                data={data}
+                theme={theme}
+                loading={loading}
+                showWeekdayLabels={false}
+                showMonthLabels={showMonthLabels}
+                labels={{
+                    months: showMonthLabels ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : undefined,
+                    legend: {
+                        less: 'Less',
+                        more: 'More',
+                    },
+                }}
+                renderBlock={(block, activity) =>
+                    React.cloneElement(block as React.ReactElement<Record<string, unknown>>, {
+                        ...tooltipProps(TOOLTIP_ID, formatTooltip(activity)),
+                    })
+                }
+                style={{
+                    color: 'var(--color-foreground-muted)',
+                    fontSize: '12px',
+                    fontFamily: 'var(--font-body)',
+                }}
+            />
+            <Tooltip id={TOOLTIP_ID} />
+        </>
     );
 };

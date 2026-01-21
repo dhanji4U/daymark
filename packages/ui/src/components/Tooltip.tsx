@@ -1,68 +1,56 @@
-import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { ReactNode } from "react";
-import { cn } from "../lib/utils";
+import { Tooltip as ReactTooltip, ITooltip } from 'react-tooltip';
+import 'react-tooltip/dist/react-tooltip.css';
 
-export interface TooltipProps {
-    children: ReactNode;
-    content: ReactNode;
-    side?: "top" | "right" | "bottom" | "left";
-    align?: "start" | "center" | "end";
-    sideOffset?: number;
-    delayDuration?: number;
-    className?: string;
+export interface TooltipProps extends Omit<ITooltip, 'id'> {
+    /**
+     * Unique identifier for the tooltip.
+     * Elements that want to trigger this tooltip should have
+     * data-tooltip-id={id} and data-tooltip-content="..." attributes.
+     */
+    id: string;
 }
 
 /**
- * Simple Tooltip wrapper around Radix UI Tooltip.
+ * Tooltip component wrapper around react-tooltip.
  * 
  * Usage:
- * <Tooltip content="Helpful text">
- *   <button>Hover me</button>
- * </Tooltip>
+ * 1. Add data-tooltip-id="my-tooltip" and data-tooltip-content="Tooltip text" to trigger elements
+ * 2. Render <Tooltip id="my-tooltip" /> somewhere in the component
+ * 
+ * @example
+ * ```tsx
+ * <button data-tooltip-id="my-tooltip" data-tooltip-content="Click me!">
+ *   Hover me
+ * </button>
+ * <Tooltip id="my-tooltip" />
+ * ```
  */
-export const Tooltip = ({
-    children,
-    content,
-    side = "top",
-    align = "center",
-    sideOffset = 4,
-    delayDuration = 200,
-    className,
-}: TooltipProps) => {
+export function Tooltip({ id, ...props }: TooltipProps) {
     return (
-        <TooltipPrimitive.Provider delayDuration={delayDuration}>
-            <TooltipPrimitive.Root>
-                <TooltipPrimitive.Trigger asChild>
-                    {children}
-                </TooltipPrimitive.Trigger>
-                <TooltipPrimitive.Portal>
-                    <TooltipPrimitive.Content
-                        side={side}
-                        align={align}
-                        sideOffset={sideOffset}
-                        className={cn(
-                            "z-50 px-3 py-1.5 text-sm",
-                            "bg-neutral-800 text-foreground",
-                            "rounded-md shadow-md border border-border",
-                            "animate-in fade-in-0 zoom-in-95",
-                            "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-                            "data-[side=bottom]:slide-in-from-top-2",
-                            "data-[side=left]:slide-in-from-right-2",
-                            "data-[side=right]:slide-in-from-left-2",
-                            "data-[side=top]:slide-in-from-bottom-2",
-                            className
-                        )}
-                    >
-                        {content}
-                        <TooltipPrimitive.Arrow className="fill-neutral-800" />
-                    </TooltipPrimitive.Content>
-                </TooltipPrimitive.Portal>
-            </TooltipPrimitive.Root>
-        </TooltipPrimitive.Provider>
+        <ReactTooltip
+            id={id}
+            style={{
+                backgroundColor: 'var(--color-surface-overlay)',
+                color: 'var(--color-foreground)',
+                borderRadius: 'var(--radius-lg)',
+                padding: '8px 12px',
+                fontSize: '12px',
+                fontFamily: 'var(--font-body)',
+                boxShadow: 'var(--shadow-lg)',
+                zIndex: 9999,
+                ...props.style,
+            }}
+            {...props}
+        />
     );
-};
+}
 
-// Re-export primitives for advanced use cases
-export {
-    TooltipPrimitive as TooltipRoot,
-};
+/**
+ * Helper to generate tooltip data attributes for an element.
+ */
+export function tooltipProps(id: string, content: string) {
+    return {
+        'data-tooltip-id': id,
+        'data-tooltip-content': content,
+    };
+}

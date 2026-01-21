@@ -64,20 +64,20 @@
   --color-info-600: #0891b2;
   --color-info-700: #0e7490;
 
-  /* ----- Surface Colors (Dark Theme) ----- */
+  /* ----- Surface Colors (Pure Black Theme) ----- */
   --color-background: #000000;
-  --color-surface: #09090b;
-  --color-surface-raised: #18181b;
-  --color-surface-overlay: #27272a;
+  --color-surface: #000000;
+  --color-surface-raised: #0a0a0a;
+  --color-surface-overlay: #141414;
 
-  /* ----- Text Colors ----- */
-  --color-foreground: #fafafa;
-  --color-foreground-muted: #a1a1aa;
-  --color-foreground-subtle: #71717a;
+  /* ----- Text Colors (White/Light) ----- */
+  --color-foreground: #ffffff;
+  --color-foreground-muted: #b3b3b3;
+  --color-foreground-subtle: #808080;
 
-  /* ----- Border Colors ----- */
-  --color-border: #27272a;
-  --color-border-muted: #3f3f46;
+  /* ----- Border Colors (Grey) ----- */
+  --color-border: #333333;
+  --color-border-muted: #444444;
 
   /* ----- Typography ----- */
   --font-display: "BespokeStencil", system-ui, sans-serif;
@@ -232,4 +232,56 @@ body {
 .focus-ring:focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-700) transparent;
+}
+
+/* WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-700);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-600);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Hide scrollbar arrow buttons */
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+  display: none;
+}
+
+::-webkit-scrollbar-button:horizontal:start:decrement,
+::-webkit-scrollbar-button:horizontal:end:increment,
+::-webkit-scrollbar-button:vertical:start:decrement,
+::-webkit-scrollbar-button:vertical:end:increment {
+  display: none;
 }

@@ -1,23 +1,47 @@
 import { lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { MainLayout } from "./layouts";
+import { RouteError } from "./pages/RouteError";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 const DashboardPage = lazy(() => import("./pages/dashboard"));
 const TaskPage = lazy(() => import("./pages/task"));
-const NotFoundPage = lazy(() => import("./pages/NotFound").then(module => ({ default: module.NotFound })));
+const NotFoundPage = lazy(() => import("./pages/NotFound"));
 
 const router = createBrowserRouter([
     {
         path: "/",
         element: <MainLayout />,
+        errorElement: <RouteError />, //Route-level crashes
         children: [
-            { path: "/", element: <DashboardPage /> },
-            { path: "/tasks", element: <TaskPage /> },
+            {
+                index: true,
+                element: <DashboardPage />
+            },
+            {
+                path: "task",
+                element: <TaskPage />
+            },
+            // {
+            //     path: "about",
+            //     element: <About />
+            // },
+            // {
+            //     path: "contact",
+            //     element: <Contact />
+            // }
         ]
     },
-    { path: "*", element: <NotFoundPage /> }
-]);
 
+    {
+        path: "*",
+        element: <NotFoundPage />
+    }
+])
 export function AppRouter() {
-    return <RouterProvider router={router} />
+    return (
+        <ErrorBoundary> {/*App-level crashes*/}
+            <RouterProvider router={router} />
+        </ErrorBoundary>
+    )
 }

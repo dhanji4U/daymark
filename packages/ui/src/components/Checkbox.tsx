@@ -1,28 +1,58 @@
-import * as React from "react"
-import { cn } from "../lib/utils"
+import { Check, Minus } from 'lucide-react';
+import React from 'react';
+import { Checkbox as AriaCheckbox, CheckboxProps as AriaCheckboxProps, composeRenderProps } from 'react-aria-components';
+import { tv } from 'tailwind-variants';
+import { focusRing } from '../lib/utils';
 
-export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { }
-
-const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
-    ({ className, ...props }, ref) => {
-        return (
-            <input
-                type="checkbox"
-                className={cn(
-                    "peer h-5 w-5 shrink-0 appearance-none rounded-md border border-border bg-surface shadow-sm transition-all",
-                    "checked:bg-brand-500 checked:border-brand-500",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                    "disabled:cursor-not-allowed disabled:opacity-50",
-                    "checked:bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22white%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M12.207%204.793a1%201%200%20010%201.414l-5%205a1%201%200%2001-1.414%200l-2-2a1%201%200%20011.414-1.414L6.5%209.086l4.293-4.293a1%201%200%20011.414%200z%22%2F%3E%3C%2Fsvg%3E')]",
-                    "checked:bg-center checked:bg-no-repeat",
-                    className
-                )}
-                ref={ref}
-                {...props}
-            />
-        )
+const checkboxStyles = tv({
+    base: 'flex gap-2 items-center group font-body text-sm transition relative [-webkit-tap-highlight-color:transparent]',
+    variants: {
+        isDisabled: {
+            false: 'text-foreground',
+            true: 'text-foreground-subtle forced-colors:text-[GrayText]'
+        }
     }
-)
-Checkbox.displayName = "Checkbox"
+});
 
-export { Checkbox }
+const boxStyles = tv({
+    extend: focusRing,
+    base: 'w-4.5 h-4.5 box-border shrink-0 rounded-sm flex items-center justify-center border transition',
+    variants: {
+        isSelected: {
+            false: 'bg-surface border-border-muted group-hover:border-foreground-subtle group-pressed:border-foreground-muted',
+            true: 'bg-brand-500 border-brand-500 group-pressed:bg-brand-600 group-pressed:border-brand-600 forced-colors:bg-[Highlight]!'
+        },
+        isInvalid: {
+            true: 'border-error-500 bg-error-500 forced-colors:border-[Mark]!'
+        },
+        isDisabled: {
+            true: 'border-border bg-surface-raised forced-colors:border-[GrayText]!'
+        }
+    }
+});
+
+const iconStyles = 'w-3.5 h-3.5 text-white group-disabled:text-foreground-subtle forced-colors:text-[HighlightText]';
+
+export interface CheckboxProps extends AriaCheckboxProps {
+    label?: string;
+}
+
+export function Checkbox(props: CheckboxProps) {
+    return (
+        <AriaCheckbox {...props} className={composeRenderProps(props.className, (className, renderProps) => checkboxStyles({ ...renderProps, className }))}>
+            {composeRenderProps(props.children, (children, { isSelected, isIndeterminate, ...renderProps }) => (
+                <>
+                    <div className={boxStyles({ isSelected: isSelected || isIndeterminate, ...renderProps })}>
+                        {isIndeterminate
+                            ? <Minus aria-hidden className={iconStyles} />
+                            : isSelected
+                                ? <Check aria-hidden className={iconStyles} />
+                                : null
+                        }
+                    </div>
+                    {children}
+                </>
+            ))}
+        </AriaCheckbox>
+    );
+}

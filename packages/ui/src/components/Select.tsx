@@ -1,166 +1,66 @@
-import * as React from "react";
-import * as SelectPrimitive from "@radix-ui/react-select";
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "@radix-ui/react-icons";
-import { cn } from "../lib/utils";
-
-const Select = SelectPrimitive.Root;
-
-const SelectGroup = SelectPrimitive.Group;
-
-const SelectValue = SelectPrimitive.Value;
-
-const SelectTrigger = ({
-    className,
-    children,
-    ref,
-    ...props
-}: React.ComponentProps<typeof SelectPrimitive.Trigger>) => (
-    <SelectPrimitive.Trigger
-        ref={ref}
-        className={cn(
-            "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-border bg-surface-raised px-3 py-2 text-sm shadow-sm ring-offset-background placeholder:text-foreground-muted focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
-            className
-        )}
-        {...props}
-    >
-        {children}
-        <SelectPrimitive.Icon asChild>
-            <ChevronDownIcon className="h-4 w-4 opacity-50" />
-        </SelectPrimitive.Icon>
-    </SelectPrimitive.Trigger>
-);
-SelectTrigger.displayName = "SelectTrigger";
-
-const SelectScrollUpButton = ({
-    className,
-    ref,
-    ...props
-}: React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>) => (
-    <SelectPrimitive.ScrollUpButton
-        ref={ref}
-        className={cn(
-            "flex cursor-default items-center justify-center py-1",
-            className
-        )}
-        {...props}
-    >
-        <ChevronUpIcon />
-    </SelectPrimitive.ScrollUpButton>
-);
-SelectScrollUpButton.displayName = "SelectScrollUpButton";
-
-const SelectScrollDownButton = ({
-    className,
-    ref,
-    ...props
-}: React.ComponentProps<typeof SelectPrimitive.ScrollDownButton>) => (
-    <SelectPrimitive.ScrollDownButton
-        ref={ref}
-        className={cn(
-            "flex cursor-default items-center justify-center py-1",
-            className
-        )}
-        {...props}
-    >
-        <ChevronDownIcon />
-    </SelectPrimitive.ScrollDownButton>
-);
-SelectScrollDownButton.displayName = "SelectScrollDownButton";
-
-const SelectContent = ({
-    className,
-    children,
-    position = "popper",
-    ref,
-    ...props
-}: React.ComponentProps<typeof SelectPrimitive.Content>) => (
-    <SelectPrimitive.Portal>
-        <SelectPrimitive.Content
-            ref={ref}
-            className={cn(
-                "relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border border-border bg-surface-raised text-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-                position === "popper" &&
-                "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
-                className
-            )}
-            position={position}
-            {...props}
-        >
-            <SelectScrollUpButton />
-            <SelectPrimitive.Viewport
-                className={cn(
-                    "p-1",
-                    position === "popper" &&
-                    "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
-                )}
-            >
-                {children}
-            </SelectPrimitive.Viewport>
-            <SelectScrollDownButton />
-        </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
-);
-SelectContent.displayName = "SelectContent";
-
-const SelectLabel = ({
-    className,
-    ref,
-    ...props
-}: React.ComponentProps<typeof SelectPrimitive.Label>) => (
-    <SelectPrimitive.Label
-        ref={ref}
-        className={cn("px-2 py-1.5 text-sm font-semibold", className)}
-        {...props}
-    />
-);
-SelectLabel.displayName = "SelectLabel";
-
-const SelectItem = ({
-    className,
-    children,
-    ref,
-    ...props
-}: React.ComponentProps<typeof SelectPrimitive.Item>) => (
-    <SelectPrimitive.Item
-        ref={ref}
-        className={cn(
-            "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-surface-overlay focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-            className
-        )}
-        {...props}
-    >
-        <span className="absolute right-2 flex h-3.5 w-3.5 items-center justify-center">
-            <SelectPrimitive.ItemIndicator>
-                <CheckIcon className="h-4 w-4" />
-            </SelectPrimitive.ItemIndicator>
-        </span>
-        <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-    </SelectPrimitive.Item>
-);
-SelectItem.displayName = "SelectItem";
-
-const SelectSeparator = ({
-    className,
-    ref,
-    ...props
-}: React.ComponentProps<typeof SelectPrimitive.Separator>) => (
-    <SelectPrimitive.Separator
-        ref={ref}
-        className={cn("-mx-1 my-1 h-px bg-border", className)}
-        {...props}
-    />
-);
-SelectSeparator.displayName = "SelectSeparator";
-
-export {
-    Select,
-    SelectGroup,
+import { ChevronDown } from 'lucide-react';
+import React from 'react';
+import {
+    Select as AriaSelect,
+    SelectProps as AriaSelectProps,
+    Button,
+    ListBox,
+    ListBoxItemProps,
     SelectValue,
-    SelectTrigger,
-    SelectContent,
-    SelectLabel,
-    SelectItem,
-    SelectSeparator,
-    SelectScrollUpButton,
-    SelectScrollDownButton,
-};
+    ValidationResult
+} from 'react-aria-components';
+import { tv } from 'tailwind-variants';
+import { Description, FieldError, Label } from './Field';
+import { DropdownItem, DropdownSection, DropdownSectionProps } from './ListBox';
+import { Popover } from './Popover';
+import { composeTailwindRenderProps, focusRing } from '../lib/utils';
+
+const styles = tv({
+    extend: focusRing,
+    base: 'flex items-center text-start gap-4 w-full font-body border border-border cursor-default rounded-lg pl-3 pr-2 h-9 min-w-[180px] transition bg-surface [-webkit-tap-highlight-color:transparent]',
+    variants: {
+        isDisabled: {
+            false: 'text-foreground hover:bg-surface-raised pressed:bg-surface-overlay group-invalid:outline group-invalid:outline-error-500 forced-colors:group-invalid:outline-[Mark]',
+            true: 'border-transparent text-foreground-subtle forced-colors:text-[GrayText] bg-surface-raised'
+        }
+    }
+});
+
+export interface SelectProps<T extends object> extends Omit<AriaSelectProps<T>, 'children'> {
+    label?: string;
+    description?: string;
+    errorMessage?: string | ((validation: ValidationResult) => string);
+    items?: Iterable<T>;
+    children: React.ReactNode | ((item: T) => React.ReactNode);
+}
+
+export function Select<T extends object>(
+    { label, description, errorMessage, children, items, ...props }: SelectProps<T>
+) {
+    return (
+        <AriaSelect {...props} className={composeTailwindRenderProps(props.className, 'group flex flex-col gap-1 relative font-body')}>
+            {label && <Label>{label}</Label>}
+            <Button className={styles}>
+                <SelectValue className="flex-1 text-sm">
+                    {({ selectedText, defaultChildren }) => selectedText || defaultChildren}
+                </SelectValue>
+                <ChevronDown aria-hidden className="w-4 h-4 text-foreground-muted forced-colors:text-[ButtonText] group-disabled:text-foreground-subtle forced-colors:group-disabled:text-[GrayText]" />
+            </Button>
+            {description && <Description>{description}</Description>}
+            <FieldError>{errorMessage}</FieldError>
+            <Popover className="min-w-(--trigger-width)">
+                <ListBox items={items} className="outline-hidden box-border p-1 max-h-[inherit] overflow-auto [clip-path:inset(0_0_0_0_round_.75rem)]">
+                    {children}
+                </ListBox>
+            </Popover>
+        </AriaSelect>
+    );
+}
+
+export function SelectItem(props: ListBoxItemProps) {
+    return <DropdownItem {...props} />;
+}
+
+export function SelectSection<T extends object>(props: DropdownSectionProps<T>) {
+    return <DropdownSection {...props} />;
+}

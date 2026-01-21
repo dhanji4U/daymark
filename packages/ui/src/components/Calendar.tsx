@@ -1,63 +1,81 @@
-import * as React from "react"
-import { DayPicker } from "react-day-picker"
-import { cn } from "../lib/utils"
-// @ts-ignore
-import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons"
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React from 'react';
+import {
+    Calendar as AriaCalendar,
+    CalendarGridHeader as AriaCalendarGridHeader,
+    CalendarProps as AriaCalendarProps,
+    CalendarCell,
+    CalendarGrid,
+    CalendarGridBody,
+    CalendarHeaderCell,
+    DateValue,
+    Heading,
+    Text,
+    useLocale
+} from 'react-aria-components';
+import { tv } from 'tailwind-variants';
+import { Button } from './Button';
+import { composeTailwindRenderProps, focusRing } from '../lib/utils';
 
-export type CalendarProps = React.ComponentProps<typeof DayPicker>
+const cellStyles = tv({
+    extend: focusRing,
+    base: 'w-[calc(100cqw/7)] aspect-square text-sm cursor-default rounded-full flex items-center justify-center forced-color-adjust-none [-webkit-tap-highlight-color:transparent]',
+    variants: {
+        isSelected: {
+            false: 'text-foreground hover:bg-surface-raised pressed:bg-surface-overlay',
+            true: 'bg-brand-500 invalid:bg-error-500 text-white forced-colors:bg-[Highlight] forced-colors:invalid:bg-[Mark] forced-colors:text-[HighlightText]'
+        },
+        isDisabled: {
+            true: 'text-foreground-subtle forced-colors:text-[GrayText]'
+        }
+    }
+});
 
-function Calendar({
-    className,
-    classNames,
-    showOutsideDays = true,
-    ...props
-}: CalendarProps) {
+export interface CalendarProps<T extends DateValue> extends Omit<AriaCalendarProps<T>, 'visibleDuration'> {
+    errorMessage?: string;
+}
+
+export function Calendar<T extends DateValue>(
+    { errorMessage, ...props }: CalendarProps<T>
+) {
     return (
-        <DayPicker
-            showOutsideDays={showOutsideDays}
-            className={cn("p-3", className)}
-            classNames={{
-                months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
-                month: "space-y-4",
-                caption: "flex justify-center pt-1 relative items-center",
-                caption_label: "text-sm font-medium text-foreground",
-                nav: "space-x-1 flex items-center",
-                nav_button: cn(
-                    "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
-                    "border border-border bg-transparent hover:bg-surface-raised h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
-                ),
-                nav_button_previous: "absolute left-1",
-                nav_button_next: "absolute right-1",
-                table: "w-full border-collapse space-y-1",
-                head_row: "flex",
-                head_cell:
-                    "text-foreground-muted rounded-md w-9 font-normal text-[0.8rem]",
-                row: "flex w-full mt-2",
-                cell: "h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-surface-raised/50 [&:has([aria-selected])]:bg-surface-raised first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
-                day: cn(
-                    "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:pointer-events-none disabled:opacity-50",
-                    "h-9 w-9 p-0 font-normal aria-selected:opacity-100 hover:bg-surface-raised text-foreground"
-                ),
-                day_range_end: "day-range-end",
-                day_selected:
-                    "bg-brand-500 text-white hover:bg-brand-600 hover:text-white focus:bg-brand-500 focus:text-white",
-                day_today: "bg-surface-raised text-foreground",
-                day_outside:
-                    "day-outside text-foreground-muted opacity-50 aria-selected:bg-surface-raised/50 aria-selected:text-foreground-muted aria-selected:opacity-30",
-                day_disabled: "text-foreground-muted opacity-50",
-                day_range_middle:
-                    "aria-selected:bg-surface-raised aria-selected:text-foreground",
-                day_hidden: "invisible",
-                ...classNames,
-            }}
-            components={{
-                IconLeft: ({ ...props }) => <ChevronLeftIcon className="h-4 w-4" />,
-                IconRight: ({ ...props }) => <ChevronRightIcon className="h-4 w-4" />,
-            }}
-            {...props}
-        />
+        <AriaCalendar {...props} className={composeTailwindRenderProps(props.className, 'flex flex-col font-body w-[calc(9*var(--spacing)*7)] max-w-full @container')}>
+            <CalendarHeader />
+            <CalendarGrid className="border-spacing-0">
+                <CalendarGridHeader />
+                <CalendarGridBody>
+                    {(date) => <CalendarCell date={date} className={cellStyles} />}
+                </CalendarGridBody>
+            </CalendarGrid>
+            {errorMessage && <Text slot="errorMessage" className="text-sm text-error-500">{errorMessage}</Text>}
+        </AriaCalendar>
+    );
+}
+
+export function CalendarHeader() {
+    let { direction } = useLocale();
+
+    return (
+        <header className="flex items-center gap-1 pb-4 px-1 border-box">
+            <Button variant="quiet" slot="previous">
+                {direction === 'rtl' ? <ChevronRight aria-hidden size={18} /> : <ChevronLeft aria-hidden size={18} />}
+            </Button>
+            <Heading className="flex-1 font-body font-semibold [font-variation-settings:normal] text-base text-center mx-2 my-0 text-foreground" />
+            <Button variant="quiet" slot="next">
+                {direction === 'rtl' ? <ChevronLeft aria-hidden size={18} /> : <ChevronRight aria-hidden size={18} />}
+            </Button>
+        </header>
+    );
+}
+
+export function CalendarGridHeader() {
+    return (
+        <AriaCalendarGridHeader>
+            {(day) => (
+                <CalendarHeaderCell className="text-xs text-foreground-muted font-semibold">
+                    {day}
+                </CalendarHeaderCell>
+            )}
+        </AriaCalendarGridHeader>
     )
 }
-Calendar.displayName = "Calendar"
-
-export { Calendar }
