@@ -23,7 +23,8 @@ export {
     ListBox,
     type ListBoxProps,
     Popover,
-    type PopoverProps
+    type PopoverProps,
+    DialogTrigger,
 } from './components'
 
 // Icons are large, so we keep them namespaced, but user can import specific ones if needed from the package

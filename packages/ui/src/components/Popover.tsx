@@ -9,7 +9,10 @@ import { tv } from 'tailwind-variants';
 
 export interface PopoverProps extends Omit<AriaPopoverProps, 'children'> {
     showArrow?: boolean,
-    children: React.ReactNode
+    children: React.ReactNode | ((values: {
+        /** Closes the popover. */
+        close: () => void;
+    }) => React.ReactNode);
 }
 
 const styles = tv({

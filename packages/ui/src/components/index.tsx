@@ -9,3 +9,4 @@ export { Calendar, type CalendarProps } from './Calendar';
 export { Popover, type PopoverProps } from './Popover';
 export { ListBox, type ListBoxProps } from './ListBox';
 export { Select, SelectItem, SelectSection, type SelectProps } from './Select';
+export { DialogTrigger } from 'react-aria-components';

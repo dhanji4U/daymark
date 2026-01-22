@@ -22,7 +22,7 @@ export class ErrorBoundary extends React.Component<
             return (
                 <div className="h-screen flex items-center justify-center text-center">
                     <div>
-                        <h1 className="text-xl font-semibold">Something went wrong</h1>
+                        <h1 className="text-xl font-semibold text-error-500">Something went wrong</h1>
                         <p className="mt-2 text-muted-foreground">
                             {this.state.error?.message}
                         </p>

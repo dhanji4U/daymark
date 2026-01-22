@@ -10,7 +10,7 @@ export interface ButtonProps extends RACButtonProps {
 
 let button = tv({
   extend: focusRing,
-  base: 'relative inline-flex items-center justify-center gap-2 border border-transparent h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-body text-sm text-center transition rounded-lg cursor-default [-webkit-tap-highlight-color:transparent]',
+  base: 'relative inline-flex items-center justify-center gap-2 border border-transparent h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-body text-sm text-center transition rounded-lg cursor-pointer [-webkit-tap-highlight-color:transparent]',
   variants: {
     variant: {
       primary: 'bg-brand-500 hover:bg-brand-600 pressed:bg-brand-700 text-white',
@@ -37,10 +37,11 @@ let button = tv({
   ]
 });
 
-export function Button(props: ButtonProps) {
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
   return (
     <RACButton
       {...props}
+      ref={ref}
       className={composeRenderProps(
         props.className,
         (className, renderProps) => button({ ...renderProps, variant: props.variant, className })
@@ -61,4 +62,4 @@ export function Button(props: ButtonProps) {
       ))}
     </RACButton>
   );
-}
+});

@@ -15,7 +15,7 @@ export function RouteError() {
 
     return (
         <div className="h-screen flex flex-col items-center justify-center text-center bg-background">
-            <h1 className="text-2xl font-bold text-error-500">Something went wrong</h1>
+            <h1 className="text-2xl font-bold text-error">Something went wrong</h1>
             <p className="mt-2 text-foreground-muted">
                 {(error as Error)?.message ?? "Unknown error"}
             </p>
