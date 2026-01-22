@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Calendar, Popover, Select, SelectItem, Icons, TextField, DialogTrigger } from "@daymark/ui";
+import { Button, Calendar, Popover, Select, SelectItem, Icons, TextField, DialogTrigger, MenuTrigger, Menu, MenuItem, SubmenuTrigger, MenuSeparator, MenuSection } from "@daymark/ui";
 import { formatDate, getNextDay, getPreviousDay, getToday, } from "@daymark/core";
 
 interface Task {
@@ -208,7 +208,7 @@ const TaskRow = ({ task, onStatusChange, onDelete, onUpdate }: TaskRowProps) => 
                     </Popover>
                 </DialogTrigger> */}
 
-                <DialogTrigger>
+                {/* <DialogTrigger>
                     <Button aria-label="Settings" variant="secondary">
                         <Icons.DotsHorizontalIcon className="w-5 h-5" />
                     </Button>
@@ -222,7 +222,17 @@ const TaskRow = ({ task, onStatusChange, onDelete, onUpdate }: TaskRowProps) => 
                             <span>Delete</span>
                         </Button>
                     </Popover>
-                </DialogTrigger>
+                </DialogTrigger> */}
+
+                <MenuTrigger>
+                    <Button aria-label="Actions" variant="secondary">
+                        <Icons.DotsHorizontalIcon className="w-5 h-5" />
+                    </Button>
+                    <Menu>
+                        <MenuItem onAction={() => alert('Edit')}>Edit</MenuItem>
+                        <MenuItem onAction={() => alert('Delete')}>Delete</MenuItem>
+                    </Menu>
+                </MenuTrigger>
             </div>
         </div>
     );

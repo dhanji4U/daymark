@@ -1,6 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
-import { Icons } from "@daymark/ui";
+import { Icons, Link } from "@daymark/ui";
 
 interface SidebarItem {
     label: string;
@@ -16,7 +15,7 @@ const items: SidebarItem[] = [
     },
     {
         label: "Tasks",
-        href: "/tasks",
+        href: "/task",
         icon: Icons.ListBulletIcon,
     },
     {
@@ -37,21 +36,23 @@ export const Sidebar = () => {
 
             <nav className="flex-1 px-4 py-2 space-y-1" aria-label="Main navigation">
                 {items.map((item) => (
-                    <NavLink
+                    <Link
+                        variant="muted"
                         key={item.href}
-                        to={item.href}
-                        className={({ isActive }) =>
-                            cn(
-                                "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                                isActive
-                                    ? "bg-brand-500/10 text-brand-500"
-                                    : "text-foreground-muted hover:bg-surface-overlay hover:text-foreground"
-                            )
-                        }
+                        href={item.href}
+                        className="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors"
+                    // className={({ isActive }) =>
+                    //     cn(
+                    //         "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                    //         isActive
+                    //             ? "bg-brand-500/10 text-brand-500"
+                    //             : "text-foreground-muted hover:bg-surface-overlay hover:text-foreground"
+                    //     )
+                    // }
                     >
                         <item.icon />
                         {item.label}
-                    </NavLink>
+                    </Link>
                 ))}
             </nav>
 

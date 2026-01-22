@@ -25,6 +25,15 @@ export {
     Popover,
     type PopoverProps,
     DialogTrigger,
+    MenuTrigger,
+    SubmenuTrigger,
+    Menu,
+    MenuItem,
+    MenuSection,
+    MenuSeparator,
+    type MenuProps,
+    type MenuTriggerProps,
+    type MenuSectionProps,
 } from './components'
 
 // Icons are large, so we keep them namespaced, but user can import specific ones if needed from the package

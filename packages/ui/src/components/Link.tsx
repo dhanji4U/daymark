@@ -13,7 +13,7 @@ export interface LinkProps extends RACLinkProps {
 
 const link = tv({
     extend: focusRing,
-    base: 'underline underline-offset-4 transition cursor-pointer font-body',
+    base: 'transition cursor-pointer font-body',
     variants: {
         variant: {
             default: 'text-brand-500 hover:text-brand-600',
@@ -21,7 +21,7 @@ const link = tv({
             danger: 'text-error-500 hover:text-error-600'
         },
         isDisabled: {
-            true: 'text-foreground-subtle cursor-not-allowed no-underline'
+            true: 'text-foreground-subtle cursor-not-allowed'
         }
     },
     defaultVariants: {

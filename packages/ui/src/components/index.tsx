@@ -10,3 +10,4 @@ export { Popover, type PopoverProps } from './Popover';
 export { ListBox, type ListBoxProps } from './ListBox';
 export { Select, SelectItem, SelectSection, type SelectProps } from './Select';
 export { DialogTrigger } from 'react-aria-components';
+export { MenuTrigger, SubmenuTrigger, Menu, MenuItem, MenuSection, MenuSeparator, type MenuProps, type MenuTriggerProps, type MenuSectionProps } from './Menu';
