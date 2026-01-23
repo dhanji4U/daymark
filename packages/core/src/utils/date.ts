@@ -32,6 +32,15 @@ export function isSameDay(a: CalendarDate, b: CalendarDate): boolean {
     return a.compare(b) === 0;
 }
 
+export function getCalendarDate(date: CalendarDate): CalendarDate {
+    return date;
+}
+
+export function getStartOfYear(): CalendarDate {
+    const now = today(getLocalTimeZone());
+    return new CalendarDate(2026, 1, 1);
+}
+
 /**
  * Format a CalendarDate with contextual labels:
  * - Today

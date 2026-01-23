@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1769171229159,
+      "tag": "0000_bizarre_marten_broadcloak",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1769171458117,
+      "tag": "0001_complete_lucky_pierre",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1769171617794,
+      "tag": "0002_sad_greymalkin",
+      "breakpoints": true
+    }
+  ]
+}

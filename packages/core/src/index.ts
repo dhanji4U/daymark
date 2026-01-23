@@ -9,4 +9,4 @@ export interface Task {
 export type TaskStatus = 'active' | 'completed' | 'archived';
 
 // Date utilities
-export { formatDate, getNextDay, getPreviousDay, getToday, isSameDay  } from './utils/date';
+export { formatDate, getNextDay, getPreviousDay, getToday, isSameDay, getStartOfYear } from './utils/date';

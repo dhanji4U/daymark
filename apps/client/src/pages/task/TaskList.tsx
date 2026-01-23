@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Button, Calendar, Popover, Select, SelectItem, Icons, TextField, DialogTrigger, MenuTrigger, Menu, MenuItem, SubmenuTrigger, MenuSeparator, MenuSection } from "@daymark/ui";
-import { formatDate, getNextDay, getPreviousDay, getToday, } from "@daymark/core";
+import { Button, Calendar, Popover, Select, SelectItem, Icons, TextField, DialogTrigger, MenuTrigger, Menu, MenuItem } from "@daymark/ui";
+import { formatDate, getNextDay, getPreviousDay, getStartOfYear, getToday, } from "@daymark/core";
 
 interface Task {
     id: string;
@@ -24,6 +24,10 @@ const MOCK_TASKS: Task[] = [
 export const TaskList = () => {
     const [selectedDate, setSelectedDate] = useState(getToday());
     const [tasks, setTasks] = useState<Task[]>(MOCK_TASKS);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    // Define the 1st of Jan for the current year (2026)
+    const currentYearStart = getStartOfYear();
 
     const handlePreviousDay = () => {
         setSelectedDate(prev => getPreviousDay(prev));
@@ -43,43 +47,59 @@ export const TaskList = () => {
 
     const handleUpdateTask = (taskId: string, newTitle: string) => {
         setTasks(prev => prev.map(t => t.id === taskId ? { ...t, title: newTitle } : t));
-    }; 6
+    };
 
     return (
-        <section className="p-4 md:p-6 bg-surface-raised rounded-xl border border-border h-full flex flex-col">
+        <section className="p-4 md:p-6 rounded-xl border border-border h-full flex flex-col">
             <h2 className="text-lg font-semibold text-foreground">
                 Task List
             </h2>
 
             <div className="flex items-center gap-4 py-4">
-                <Button variant="secondary" className="p-2" onPress={handlePreviousDay}>
+                <Button variant="quiet" className="p-2" onPress={handlePreviousDay}>
                     <Icons.ChevronLeftIcon />
                 </Button>
-                <div className="flex-1 text-center border border-border rounded-xl p-2 text-md font-semibold bg-surface">
+                <div className="flex-1 text-center border border-border rounded-xl p-2 text-md font-semibold">
                     {formatDate(selectedDate)}
                 </div>
-                <Button variant="secondary" className="p-2" onPress={handleNextDay}>
+                <Button variant="quiet" className="p-2" onPress={handleNextDay}>
                     <Icons.ChevronRightIcon />
                 </Button>
 
                 <div className="relative">
-                    <DialogTrigger>
+                    {/* <DialogTrigger>
                         <Button
                             variant="secondary"
                             aria-label="Open calendar"
                         >
                             <Icons.CalendarIcon />
                         </Button>
+                        
                         <Popover placement="bottom end">
-                            {({ close }) => (
-                                <Calendar
-                                    value={selectedDate}
-                                    onChange={(date) => {
-                                        setSelectedDate(date)
-                                        close();
-                                    }}
-                                />
-                            )}
+                            <Calendar
+                                value={selectedDate}
+                                onChange={(date) => {
+                                    setSelectedDate(date);
+                                    setIsDialogOpen(false);
+                                }}
+                            />
+                        </Popover>
+                    </DialogTrigger> */}
+
+                    {/* <DatePicker /> */}
+                    <DialogTrigger>
+                        <Button aria-label="Open calendar" className="bg-transparent border border-border">
+                            <Icons.CalendarIcon />
+                        </Button>
+                        <Popover>
+                            <Calendar
+                                className="p-4 rounded-xl"
+                                value={selectedDate}
+                                minValue={currentYearStart}
+                                onChange={(date) => {
+                                    setSelectedDate(date);
+                                }}
+                            />
                         </Popover>
                     </DialogTrigger>
                 </div>
@@ -127,7 +147,7 @@ const TaskRow = ({ task, onStatusChange, onDelete, onUpdate }: TaskRowProps) => 
     };
 
     return (
-        <div className="flex items-center gap-3 p-3 bg-surface rounded-lg border border-border group hover:border-brand-500/50 transition-colors">
+        <div className="flex items-center gap-3 p-3 rounded-lg border border-border group hover:border-brand-500/50 transition-colors">
             {/* Task Title or Edit Input */}
             <div className="flex-1 font-medium text-foreground">
                 {isEditing ? (
@@ -225,7 +245,7 @@ const TaskRow = ({ task, onStatusChange, onDelete, onUpdate }: TaskRowProps) => 
                 </DialogTrigger> */}
 
                 <MenuTrigger>
-                    <Button aria-label="Actions" variant="secondary">
+                    <Button aria-label="Actions" variant="quiet">
                         <Icons.DotsHorizontalIcon className="w-5 h-5" />
                     </Button>
                     <Menu>

@@ -5,14 +5,14 @@ import { Sidebar } from '../components/Sidebar'
 
 export function MainLayout() {
     return (
-        <div className="flex h-screen overflow-hidden bg-background">
+        <div className="flex h-screen bg-background">
             {/* Desktop Sidebar */}
             <div className="hidden lg:flex h-full">
                 <Sidebar />
             </div>
 
             {/* Main Content Area - Grows to fill available space */}
-            <main className="container mx-auto max-w-5xl py-4 px-4 lg:py-8 lg:px-6">
+            <main className="container mx-auto max-w-6xl px-4 lg:px-6">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
                     <Suspense
                         fallback={

@@ -16,7 +16,7 @@ let button = tv({
       primary: 'bg-brand-500 hover:bg-brand-600 pressed:bg-brand-700 text-white',
       secondary: 'border-border bg-surface-raised hover:bg-surface-overlay pressed:bg-neutral-700 text-foreground',
       destructive: 'bg-error-600 hover:bg-error-700 pressed:bg-error-800 text-white',
-      quiet: 'border-0 bg-transparent hover:bg-surface-raised pressed:bg-surface-overlay text-foreground'
+      quiet: 'border border-border bg-transparent hover:bg-surface-raised pressed:bg-surface-overlay text-foreground'
     },
     isDisabled: {
       true: 'border-transparent bg-surface-raised text-foreground-subtle forced-colors:text-[GrayText]'
