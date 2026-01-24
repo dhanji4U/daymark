@@ -12,6 +12,7 @@ import {
 } from "@daymark/ui";
 import { getToday } from "@daymark/core";
 import { useState } from "react";
+import { tasksApi } from "../../lib/api/tasks.api";
 
 interface CreateTaskModalProps {
     onTaskCreated?: () => void;
@@ -21,25 +22,20 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
 
-    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-        e.preventDefault();
+    async function handleSubmit(data: any) {
+        // e.preventDefault();
         setIsLoading(true);
-        const formData = new FormData(e.currentTarget);
-        const title = formData.get("title") as string;
-        const date = formData.get("date") as string;
-
+        // const formData = new FormData(e.currentTarget);
+        const title = data.title;
+        const date = data.date;
         try {
-            const response = await fetch("/api/v1/tasks/create", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    title,
-                    date,
-                    userId: "local" // TODO: Get from context/auth
-                }),
+
+            const response = await tasksApi.createTask({
+                title,
+                date,
+                userId: "local"
             });
+            console.log("response", response);
 
             if (response.ok) {
                 setIsOpen(false);
@@ -93,14 +89,21 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
         //     </Modal>
         // </DialogTrigger>
         <DialogTrigger>
-            <Button variant="secondary" aria-label="New Task">
+            <Button variant="quiet" aria-label="New Task">
                 New Task
             </Button>
             <Modal>
                 <Dialog>
                     <Heading slot="title" className="text-xl mt-0 text-foreground">Create Task</Heading>
                     <p className="text-sm text-muted">Enter your information to create a new task.</p>
-                    <Form className="py-4">
+                    <Form
+                        action={formData => {
+                            // console.log(formData);
+                            let data = Object.fromEntries(formData) as any;
+                            console.log(data);
+                            handleSubmit(data);
+                        }}
+                        className="py-4">
 
                         <TextField
                             autoFocus

@@ -23,7 +23,7 @@ const cellStyles = tv({
     variants: {
         isSelected: {
             false: 'text-foreground hover:bg-surface-raised pressed:bg-surface-raised',
-            true: 'bg-brand-500 invalid:bg-error-500 text-white forced-colors:bg-[Highlight] forced-colors:invalid:bg-[Mark] forced-colors:text-[HighlightText]'
+            true: 'bg-primary invalid:bg-error-500 text-white forced-colors:bg-[Highlight] forced-colors:invalid:bg-[Mark] forced-colors:text-[HighlightText]'
         },
         isDisabled: {
             true: 'text-subtle forced-colors:text-[GrayText]'

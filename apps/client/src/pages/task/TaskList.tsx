@@ -69,8 +69,8 @@ export const TaskList = () => {
                 </Button>
 
                 <div className="flex items-center gap-2">
-                    <CreateTaskModal/>
-                
+                    <CreateTaskModal />
+
                     <div className="relative">
                         {/* <DialogTrigger>
                         <Button
@@ -153,7 +153,7 @@ const TaskRow = ({ task, onStatusChange, onDelete, onUpdate }: TaskRowProps) => 
     };
 
     return (
-        <div className="flex items-center gap-3 p-3 rounded-lg border border-border group hover:border-brand-500/50 transition-colors">
+        <div className="flex items-center gap-3 p-3 rounded-lg border border-border group hover:border-primary/50 transition-colors">
             {/* Task Title or Edit Input */}
             <div className="flex-1 font-medium text-foreground">
                 {isEditing ? (
@@ -196,7 +196,7 @@ const TaskRow = ({ task, onStatusChange, onDelete, onUpdate }: TaskRowProps) => 
             </div>
 
             {/* Action Menu */}
-            <div className="relative flex items-center z-50">
+            <div className="relative flex items-center">
                 {/* <DialogTrigger>
                     <Button
                         variant="quiet"

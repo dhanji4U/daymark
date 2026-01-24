@@ -45,7 +45,7 @@ export const Sidebar = () => {
                     //     cn(
                     //         "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors",
                     //         isActive
-                    //             ? "bg-brand-500/10 text-brand-500"
+                    //             ? "bg-primary/10 text-primary"
                     //             : "text-foreground-muted hover:bg-surface-overlay hover:text-foreground"
                     //     )
                     // }

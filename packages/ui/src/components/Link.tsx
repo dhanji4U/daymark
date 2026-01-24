@@ -16,7 +16,7 @@ const link = tv({
     base: 'transition cursor-pointer font-body',
     variants: {
         variant: {
-            default: 'text-brand-500 hover:text-brand-600',
+            default: 'text-primary hover:text-primary-600',
             muted: 'text-muted hover:text-foreground',
             danger: 'text-error-500 hover:text-error-600'
         },

@@ -20,7 +20,7 @@ const boxStyles = tv({
     variants: {
         isSelected: {
             false: 'bg-surface border-divider group-hover:border-subtle group-pressed:border-muted',
-            true: 'bg-brand-500 border-brand-500 group-pressed:bg-brand-600 group-pressed:border-brand-600 forced-colors:bg-[Highlight]!'
+            true: 'bg-primary border-primary group-pressed:bg-primary-600 group-pressed:border-primary-600 forced-colors:bg-[Highlight]!'
         },
         isInvalid: {
             true: 'border-error-500 bg-error-500 forced-colors:border-[Mark]!'

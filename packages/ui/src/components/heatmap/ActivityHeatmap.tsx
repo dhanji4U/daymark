@@ -16,7 +16,7 @@ interface ActivityHeatmapProps {
 }
 
 // Theme using CSS variables from design system
-// Level 0: surface-raised, Level 1-4: brand shades (success-like green tones)
+// Level 0: surface-raised, Level 1-4: primary shades (success-like green tones)
 const defaultTheme: ThemeInput = {
     dark: [
         'var(--color-surface-raised)',      // Level 0 - empty

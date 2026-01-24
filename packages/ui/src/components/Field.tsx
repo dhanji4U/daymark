@@ -21,7 +21,7 @@ export const fieldBorderStyles = tv({
     variants: {
         isFocusWithin: {
             false: 'border-divider hover:border-text-subtle forced-colors:border-[ButtonBorder]',
-            true: 'border-brand-500 forced-colors:border-[Highlight]',
+            true: 'border-primary forced-colors:border-[Highlight]',
         },
         isInvalid: {
             true: 'border-error-500 forced-colors:border-[Mark]'

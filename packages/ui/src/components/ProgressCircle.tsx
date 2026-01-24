@@ -35,7 +35,7 @@ export function ProgressCircle(props: ProgressCircleProps) {
                             cx="50%"
                             cy="50%"
                             r={radius}
-                            stroke="var(--color-brand-500)"
+                            stroke="var(--color-primary-500)"
                             strokeWidth={strokeWidth}
                             // Normalize the path length to 100 so we can easily set stroke-dashoffset to a percentage.
                             pathLength="100"
