@@ -10,7 +10,7 @@ export const DailySnapshot = () => {
     });
 
     return (
-        <section className="bg-surface-raised rounded-xl p-4 md:p-6 border border-border shadow-sm">
+        <section className="bg-surface rounded-xl p-4 md:p-6 border border-border shadow-sm">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-foreground">{formattedDate}</h2>

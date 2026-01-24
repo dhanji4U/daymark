@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsc && tsc-alias",
     "start": "node dist/server.js",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
@@ -17,6 +17,7 @@
   "license": "ISC",
   "packageManager": "pnpm@10.28.0",
   "dependencies": {
+    "@daymark/core": "workspace:*",
     "@libsql/client": "^0.17.0",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.45.1",
@@ -27,6 +28,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^25.0.9",
     "drizzle-kit": "^0.31.8",
+    "tsc-alias": "^1.8.16",
     "tsx": "^4.21.0",
     "typescript": "~5.8.3"
   }

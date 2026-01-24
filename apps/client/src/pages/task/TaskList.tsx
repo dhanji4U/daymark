@@ -1,6 +1,8 @@
 import { useState } from "react";
+
 import { Button, Calendar, Popover, Select, SelectItem, Icons, TextField, DialogTrigger, MenuTrigger, Menu, MenuItem } from "@daymark/ui";
 import { formatDate, getNextDay, getPreviousDay, getStartOfYear, getToday, } from "@daymark/core";
+import { CreateTaskModal } from "../../components/tasks/CreateTaskModal";
 
 interface Task {
     id: string;
@@ -66,8 +68,11 @@ export const TaskList = () => {
                     <Icons.ChevronRightIcon />
                 </Button>
 
-                <div className="relative">
-                    {/* <DialogTrigger>
+                <div className="flex items-center gap-2">
+                    <CreateTaskModal/>
+                
+                    <div className="relative">
+                        {/* <DialogTrigger>
                         <Button
                             variant="secondary"
                             aria-label="Open calendar"
@@ -86,22 +91,23 @@ export const TaskList = () => {
                         </Popover>
                     </DialogTrigger> */}
 
-                    {/* <DatePicker /> */}
-                    <DialogTrigger>
-                        <Button aria-label="Open calendar" className="bg-transparent border border-border">
-                            <Icons.CalendarIcon />
-                        </Button>
-                        <Popover>
-                            <Calendar
-                                className="p-4 rounded-xl"
-                                value={selectedDate}
-                                minValue={currentYearStart}
-                                onChange={(date) => {
-                                    setSelectedDate(date);
-                                }}
-                            />
-                        </Popover>
-                    </DialogTrigger>
+                        {/* <DatePicker /> */}
+                        <DialogTrigger>
+                            <Button aria-label="Open calendar" variant="quiet">
+                                <Icons.CalendarIcon />
+                            </Button>
+                            <Popover>
+                                <Calendar
+                                    className="p-4 rounded-xl"
+                                    value={selectedDate}
+                                    minValue={currentYearStart}
+                                    onChange={(date) => {
+                                        setSelectedDate(date);
+                                    }}
+                                />
+                            </Popover>
+                        </DialogTrigger>
+                    </div>
                 </div>
             </div>
 

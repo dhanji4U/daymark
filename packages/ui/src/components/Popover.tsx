@@ -9,14 +9,11 @@ import { tv } from 'tailwind-variants';
 
 export interface PopoverProps extends Omit<AriaPopoverProps, 'children'> {
     showArrow?: boolean,
-    children: React.ReactNode | ((values: {
-        /** Closes the popover. */
-        close: () => void;
-    }) => React.ReactNode);
+    children: React.ReactNode
 }
 
 const styles = tv({
-    base: 'font-body bg-surface backdrop-blur-2xl backdrop-saturate-200 forced-colors:bg-[Canvas] shadow-2xl rounded-xl bg-clip-padding border border-border text-foreground outline-0',
+    base: 'font-body bg-surface backdrop-blur-2xl backdrop-saturate-200 forced-colors:bg-[Canvas] shadow-2xl rounded-xl bg-clip-padding border border-divider text-foreground outline-0',
     variants: {
         isEntering: {
             true: 'animate-in fade-in placement-bottom:slide-in-from-top-1 placement-top:slide-in-from-bottom-1 placement-left:slide-in-from-right-1 placement-right:slide-in-from-left-1 ease-out duration-200'
@@ -36,7 +33,7 @@ export function Popover({ children, showArrow, className, ...props }: PopoverPro
             className={composeRenderProps(className, (className, renderProps) => styles({ ...renderProps, className }))}>
             {showArrow &&
                 <OverlayArrow className="group">
-                    <svg width={12} height={12} viewBox="0 0 12 12" className="block fill-surface forced-colors:fill-[Canvas] stroke-1 stroke-border forced-colors:stroke-[ButtonBorder] group-placement-bottom:rotate-180 group-placement-left:-rotate-90 group-placement-right:rotate-90">
+                    <svg width={12} height={12} viewBox="0 0 12 12" className="block fill-surface forced-colors:fill-[Canvas] stroke-1 stroke-divider forced-colors:stroke-[ButtonBorder] group-placement-bottom:rotate-180 group-placement-left:-rotate-90 group-placement-right:rotate-90">
                         <path d="M0 0 L6 6 L12 0" />
                     </svg>
                 </OverlayArrow>

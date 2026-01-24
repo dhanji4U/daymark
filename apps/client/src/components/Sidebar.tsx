@@ -27,7 +27,7 @@ const items: SidebarItem[] = [
 
 export const Sidebar = () => {
     return (
-        <aside className="w-64 h-full bg-background border-r border-border flex flex-col">
+        <aside className="w-64 h-full bg-surface border-r border-border flex flex-col">
             <div className="p-6">
                 <h1 className="text-xl font-bold tracking-tight flex items-center gap-2">
                     Daymark

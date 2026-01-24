@@ -25,8 +25,9 @@ export function DatePicker<T extends DateValue>(
     return (
         <AriaDatePicker {...props} className={composeTailwindRenderProps(props.className, 'group flex flex-col gap-1 font-sans')}>
             {label && <Label>{label}</Label>}
-            <FieldGroup className="flex items-center justify-center text-center p-2 w-auto cursor-text disabled:cursor-default">
-                <FieldButton className="w-6 outline-offset-0">
+            <FieldGroup className="min-w-[208px] w-auto cursor-text disabled:cursor-default">
+                <DateInput className="flex-1 min-w-[150px] px-3 text-sm" />
+                <FieldButton className="w-6 mr-1 outline-offset-0">
                     <CalendarIcon aria-hidden className="w-4 h-4" />
                 </FieldButton>
             </FieldGroup>

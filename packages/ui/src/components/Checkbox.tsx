@@ -9,7 +9,7 @@ const checkboxStyles = tv({
     variants: {
         isDisabled: {
             false: 'text-foreground',
-            true: 'text-foreground-subtle forced-colors:text-[GrayText]'
+            true: 'text-subtle forced-colors:text-[GrayText]'
         }
     }
 });
@@ -19,19 +19,19 @@ const boxStyles = tv({
     base: 'w-4.5 h-4.5 box-border shrink-0 rounded-sm flex items-center justify-center border transition',
     variants: {
         isSelected: {
-            false: 'bg-surface border-border-muted group-hover:border-foreground-subtle group-pressed:border-foreground-muted',
+            false: 'bg-surface border-divider group-hover:border-subtle group-pressed:border-muted',
             true: 'bg-brand-500 border-brand-500 group-pressed:bg-brand-600 group-pressed:border-brand-600 forced-colors:bg-[Highlight]!'
         },
         isInvalid: {
             true: 'border-error-500 bg-error-500 forced-colors:border-[Mark]!'
         },
         isDisabled: {
-            true: 'border-border bg-surface-raised forced-colors:border-[GrayText]!'
+            true: 'border-divider bg-surface forced-colors:border-[GrayText]!'
         }
     }
 });
 
-const iconStyles = 'w-3.5 h-3.5 text-white group-disabled:text-foreground-subtle forced-colors:text-[HighlightText]';
+const iconStyles = 'w-3.5 h-3.5 text-white group-disabled:text-subtle forced-colors:text-[HighlightText]';
 
 export interface CheckboxProps extends AriaCheckboxProps {
     label?: string;

@@ -22,11 +22,11 @@ const cellStyles = tv({
     base: 'w-[calc(100cqw/7)] aspect-square text-sm cursor-default rounded-full flex items-center justify-center forced-color-adjust-none [-webkit-tap-highlight-color:transparent]',
     variants: {
         isSelected: {
-            false: 'text-foreground hover:bg-neutral-700 pressed:bg-surface-overlay',
+            false: 'text-foreground hover:bg-surface-raised pressed:bg-surface-raised',
             true: 'bg-brand-500 invalid:bg-error-500 text-white forced-colors:bg-[Highlight] forced-colors:invalid:bg-[Mark] forced-colors:text-[HighlightText]'
         },
         isDisabled: {
-            true: 'text-foreground-subtle forced-colors:text-[GrayText]'
+            true: 'text-subtle forced-colors:text-[GrayText]'
         }
     }
 });
@@ -72,7 +72,7 @@ export function CalendarGridHeader() {
     return (
         <AriaCalendarGridHeader>
             {(day) => (
-                <CalendarHeaderCell className="text-xs text-foreground-muted font-semibold">
+                <CalendarHeaderCell className="text-xs text-muted font-semibold">
                     {day}
                 </CalendarHeaderCell>
             )}

@@ -17,11 +17,11 @@ import { composeTailwindRenderProps, focusRing } from '../lib/utils';
 
 const styles = tv({
     extend: focusRing,
-    base: 'flex items-center text-start gap-4 w-full font-body border border-border cursor-default rounded-lg pl-3 pr-2 h-9 min-w-[180px] transition bg-surface [-webkit-tap-highlight-color:transparent]',
+    base: 'flex items-center text-start gap-4 w-full font-body border border-divider cursor-default rounded-lg pl-3 pr-2 h-9 min-w-[180px] transition bg-surface [-webkit-tap-highlight-color:transparent]',
     variants: {
         isDisabled: {
-            false: 'text-foreground hover:bg-surface-raised pressed:bg-surface-overlay group-invalid:outline group-invalid:outline-error-500 forced-colors:group-invalid:outline-[Mark]',
-            true: 'border-transparent text-foreground-subtle forced-colors:text-[GrayText] bg-surface-raised'
+            false: 'text-foreground hover:bg-surface-raised pressed:bg-surface-raised group-invalid:outline group-invalid:outline-error-500 forced-colors:group-invalid:outline-[Mark]',
+            true: 'border-transparent text-subtle forced-colors:text-[GrayText] bg-surface'
         }
     }
 });
@@ -44,7 +44,7 @@ export function Select<T extends object>(
                 <SelectValue className="flex-1 text-sm">
                     {({ selectedText, defaultChildren }) => selectedText || defaultChildren}
                 </SelectValue>
-                <ChevronDown aria-hidden className="w-4 h-4 text-foreground-muted forced-colors:text-[ButtonText] group-disabled:text-foreground-subtle forced-colors:group-disabled:text-[GrayText]" />
+                <ChevronDown aria-hidden className="w-4 h-4 text-muted forced-colors:text-[ButtonText] group-disabled:text-subtle forced-colors:group-disabled:text-[GrayText]" />
             </Button>
             {description && <Description>{description}</Description>}
             <FieldError>{errorMessage}</FieldError>

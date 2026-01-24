@@ -13,13 +13,13 @@ let button = tv({
   base: 'relative inline-flex items-center justify-center gap-2 border border-transparent h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-body text-sm text-center transition rounded-lg cursor-pointer [-webkit-tap-highlight-color:transparent]',
   variants: {
     variant: {
-      primary: 'bg-brand-500 hover:bg-brand-600 pressed:bg-brand-700 text-white',
-      secondary: 'border-border bg-surface-raised hover:bg-surface-overlay pressed:bg-neutral-700 text-foreground',
+      primary: 'bg-primary hover:bg-primary-600 pressed:bg-primary-700 text-white',
+      secondary: 'border-border bg-surface hover:bg-surface-raised/80 pressed:bg-surface-raised text-foreground',
       destructive: 'bg-error-600 hover:bg-error-700 pressed:bg-error-800 text-white',
-      quiet: 'border border-border bg-transparent hover:bg-surface-raised pressed:bg-surface-overlay text-foreground'
+      quiet: 'border border-border bg-transparent hover:bg-primary/10 pressed:bg-primary/20 text-foreground'
     },
     isDisabled: {
-      true: 'border-transparent bg-surface-raised text-foreground-subtle forced-colors:text-[GrayText]'
+      true: 'border-transparent bg-surface text-subtle forced-colors:text-[GrayText]'
     },
     isPending: {
       true: 'text-transparent'

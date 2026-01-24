@@ -20,7 +20,7 @@ export function ListBox<T extends object>(
     { children, ...props }: ListBoxProps<T>
 ) {
     return (
-        <AriaListBox {...props} className={composeTailwindRenderProps(props.className, 'outline-0 p-1 w-[200px] bg-surface border border-border rounded-lg font-body')}>
+        <AriaListBox {...props} className={composeTailwindRenderProps(props.className, 'outline-0 p-1 w-[200px] bg-surface border border-divider rounded-lg font-body')}>
             {children}
         </AriaListBox>
     );
@@ -35,7 +35,7 @@ export const itemStyles = tv({
             true: 'bg-brand-500 text-white forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] [&:has(+[data-selected])]:rounded-b-none [&+[data-selected]]:rounded-t-none -outline-offset-4 outline-white forced-colors:outline-[HighlightText]'
         },
         isDisabled: {
-            true: 'text-foreground-subtle forced-colors:text-[GrayText]'
+            true: 'text-subtle forced-colors:text-[GrayText]'
         }
     }
 });
@@ -57,7 +57,7 @@ export const dropdownItemStyles = tv({
     variants: {
         isDisabled: {
             false: 'text-foreground',
-            true: 'text-foreground-subtle forced-colors:text-[GrayText]'
+            true: 'text-subtle forced-colors:text-[GrayText]'
         },
         isPressed: {
             true: 'bg-surface-raised'
@@ -99,7 +99,7 @@ export interface DropdownSectionProps<T> extends SectionProps<T> {
 export function DropdownSection<T extends object>(props: DropdownSectionProps<T>) {
     return (
         <ListBoxSection className="first:-mt-[5px] after:content-[''] after:block after:h-[5px] last:after:hidden">
-            <Header className="text-sm font-semibold text-foreground-muted px-4 py-1 truncate sticky -top-[5px] -mt-px -mx-1 z-10 bg-surface-overlay/60 backdrop-blur-md supports-[-moz-appearance:none]:bg-surface-overlay border-y border-y-border [&+*]:mt-1">{props.title}</Header>
+            <Header className="text-sm font-semibold text-muted px-4 py-1 truncate sticky -top-[5px] -mt-px -mx-1 z-10 bg-surface/60 backdrop-blur-md supports-[-moz-appearance:none]:bg-surface border-y border-y-divider [&+*]:mt-1">{props.title}</Header>
             <Collection items={props.items}>
                 {props.children}
             </Collection>

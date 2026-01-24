@@ -5,10 +5,10 @@ import {
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 import { Description, FieldError, Input, Label, fieldBorderStyles } from './Field';
-import { composeTailwindRenderProps, focusRing } from '../lib/utils';
+import { composeTailwindRenderProps } from '../lib/utils';
 
 const inputStyles = tv({
-  extend: focusRing,
+
   base: 'border-1 rounded-lg min-h-9 font-body text-sm py-0 px-3 box-border transition',
   variants: {
     isFocused: fieldBorderStyles.variants.isFocusWithin,

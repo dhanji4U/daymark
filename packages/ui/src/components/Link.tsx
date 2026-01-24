@@ -17,11 +17,11 @@ const link = tv({
     variants: {
         variant: {
             default: 'text-brand-500 hover:text-brand-600',
-            muted: 'text-foreground-muted hover:text-foreground',
+            muted: 'text-muted hover:text-foreground',
             danger: 'text-error-500 hover:text-error-600'
         },
         isDisabled: {
-            true: 'text-foreground-subtle cursor-not-allowed'
+            true: 'text-subtle cursor-not-allowed'
         }
     },
     defaultVariants: {

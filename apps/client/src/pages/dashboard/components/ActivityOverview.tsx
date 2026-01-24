@@ -33,7 +33,7 @@ export function ActivityOverview() {
 
     const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
     return (
-        <section className="p-4 md:p-6 bg-surface-raised rounded-xl border border-border h-full">
+        <section className="p-4 md:p-6 bg-surface rounded-xl border border-border h-full">
 
             <div className="sm:grid sm:grid-cols-2 md:flex items-center md:justify-between justify-start mb-4 md:mb-6">
                 <div className="flex items-center justify-start gap-2">
@@ -44,7 +44,7 @@ export function ActivityOverview() {
                         Year {selectedYear}
                     </div>
                 </div>
-                
+
                 <Select>
                     <SelectItem>2026</SelectItem>
                     <SelectItem>2025</SelectItem>

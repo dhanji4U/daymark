@@ -1,9 +1,13 @@
 import express from "express";
-import { env } from "./config/env.js";
+import { env } from "@/config/env.js";
+import router from "@/interfaces/http/router.js";
 
 const app = express();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(router);
 
 app.get("/", (_req, res) => {
     res.json({ message: `${env.APP_NAME} API is running`, version: "1.0.0" });
