@@ -1,10 +1,14 @@
 import "./index.css";
 import { AppRouter } from "./routes";
+import { Toaster } from "@daymark/ui";
 
 function App() {
 
   return (
-    <AppRouter />
+    <>
+      <AppRouter />
+      <Toaster />
+    </>
   );
 }
 

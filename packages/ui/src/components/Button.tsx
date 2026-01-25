@@ -13,9 +13,9 @@ let button = tv({
   base: 'relative inline-flex items-center justify-center gap-2 border border-transparent h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-body text-sm text-center transition rounded-lg cursor-pointer [-webkit-tap-highlight-color:transparent]',
   variants: {
     variant: {
-      primary: 'bg-primary hover:bg-primary-600 pressed:bg-primary-700 text-white',
+      primary: 'bg-primary hover:bg-primary-hover pressed:bg-primary-active text-primary-foreground',
       secondary: 'border-border bg-surface hover:bg-surface-raised/80 pressed:bg-surface-raised text-foreground',
-      destructive: 'bg-error-600 hover:bg-error-700 pressed:bg-error-800 text-white',
+      destructive: 'bg-destructive hover:bg-destructive-hover pressed:bg-destructive-active text-white',
       quiet: 'border border-border bg-transparent hover:bg-primary/10 pressed:bg-primary/20 text-foreground'
     },
     isDisabled: {

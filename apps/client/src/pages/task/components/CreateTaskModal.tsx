@@ -12,7 +12,7 @@ import {
 } from "@daymark/ui";
 import { getToday } from "@daymark/core";
 import { useState } from "react";
-import { tasksApi } from "../../lib/api/tasks.api";
+import { tasksApi } from "../../../lib/api/tasks.api";
 
 interface CreateTaskModalProps {
     onTaskCreated?: () => void;
@@ -35,9 +35,10 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
                 date,
                 userId: "local"
             });
+
             console.log("response", response);
 
-            if (response.ok) {
+            if (response.success) {
                 setIsOpen(false);
                 onTaskCreated?.();
             }
@@ -89,18 +90,16 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
         //     </Modal>
         // </DialogTrigger>
         <DialogTrigger>
-            <Button variant="quiet" aria-label="New Task">
+            <Button variant="quiet" aria-label="New Task" onClick={() => setIsOpen(true)}>
                 New Task
             </Button>
-            <Modal>
+            <Modal isOpen={isOpen} onOpenChange={setIsOpen}>
                 <Dialog>
                     <Heading slot="title" className="text-xl mt-0 text-foreground">Create Task</Heading>
                     <p className="text-sm text-muted">Enter your information to create a new task.</p>
                     <Form
                         action={formData => {
-                            // console.log(formData);
                             let data = Object.fromEntries(formData) as any;
-                            console.log(data);
                             handleSubmit(data);
                         }}
                         className="py-4">

@@ -17,4 +17,5 @@ export { DateField } from './DateField';
 export { Modal, type ModalProps } from './Modal';
 export { Form } from './Form';
 export { Dialog } from './Dialog';
+export { Toaster, toast } from './Toast';
 

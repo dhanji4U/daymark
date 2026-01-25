@@ -9,7 +9,8 @@
     "lint": "turbo lint",
     "clean": "turbo clean && rimraf node_modules",
     "desktop:dev": "pnpm --filter @daymark/client dev",
-    "desktop:tauri": "pnpm --filter @daymark/client tauri dev"
+    "desktop:tauri": "pnpm --filter @daymark/client tauri dev",
+    "backend:dev": "pnpm --filter @daymark/backend dev"
   },
   "keywords": [],
   "author": "",

@@ -19,11 +19,11 @@ interface ActivityHeatmapProps {
 // Level 0: surface-raised, Level 1-4: primary shades (success-like green tones)
 const defaultTheme: ThemeInput = {
     dark: [
-        'var(--color-surface-raised)',      // Level 0 - empty
-        'var(--color-success-700)',          // Level 1
-        'var(--color-success-600)',          // Level 2
-        'var(--color-success-500)',          // Level 3
-        'var(--color-success-400)',          // Level 4 - most active
+        'var(--color-surface-raised)',      // Level 0
+        'var(--palette-gold-600)',          // Level 1
+        'var(--palette-gold-500)',          // Level 2
+        'var(--palette-gold-400)',          // Level 3
+        '#ffe082',                          // Level 4 (Lighter Gold)
     ],
 };
 

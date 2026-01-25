@@ -75,3 +75,9 @@ export function formatDate(date: CalendarDate): string {
 
     return prefix ? `${prefix}, ${formatted}` : formatted;
 }
+
+export function formatMonth(date: CalendarDate): string {
+    const tz = getLocalTimeZone();
+    const jsDate = date.toDate(tz);
+    return new Intl.DateTimeFormat('en-US', { month: 'short' }).format(jsDate).toUpperCase();
+}

@@ -21,6 +21,7 @@
     "react-activity-calendar": "^3.0.5",
     "react-aria-components": "^1.14.0",
     "react-dom": "^19.2.3",
+    "react-hot-toast": "^2.6.0",
     "react-tooltip": "^5.30.0",
     "tailwind-merge": "^3.4.0",
     "tailwind-variants": "^3.2.2",

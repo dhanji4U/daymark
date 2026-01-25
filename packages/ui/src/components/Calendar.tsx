@@ -22,13 +22,21 @@ const cellStyles = tv({
     base: 'w-[calc(100cqw/7)] aspect-square text-sm cursor-default rounded-full flex items-center justify-center forced-color-adjust-none [-webkit-tap-highlight-color:transparent]',
     variants: {
         isSelected: {
-            false: 'text-foreground hover:bg-surface-raised pressed:bg-surface-raised',
+            false: '',
             true: 'bg-primary invalid:bg-error-500 text-white forced-colors:bg-[Highlight] forced-colors:invalid:bg-[Mark] forced-colors:text-[HighlightText]'
         },
         isDisabled: {
-            true: 'text-subtle forced-colors:text-[GrayText]'
+            true: 'text-foreground-muted/30 opacity-50 cursor-not-allowed forced-colors:text-[GrayText]',
+            false: ''
         }
-    }
+    },
+    compoundVariants: [
+        {
+            isSelected: false,
+            isDisabled: false,
+            class: 'text-foreground hover:bg-surface-raised pressed:bg-surface-raised'
+        }
+    ]
 });
 
 export interface CalendarProps<T extends DateValue> extends Omit<AriaCalendarProps<T>, 'visibleDuration'> {

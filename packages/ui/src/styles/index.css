@@ -1,104 +1,145 @@
 @import "tailwindcss";
 
+/* --- EDITORIAL MINIMAL TYPOGRAPHY (Self-Hosted) --- */
+
+/* Clash Display: Headings */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../../public/fonts/clash-display/ClashDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../../public/fonts/clash-display/ClashDisplay-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../../public/fonts/clash-display/ClashDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../../public/fonts/clash-display/ClashDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* Satoshi: Body */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../../public/fonts/satoshi/Satoshi-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../../public/fonts/satoshi/Satoshi-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../../public/fonts/satoshi/Satoshi-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../../public/fonts/satoshi/Satoshi-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
 :root {
-  /* Blues */
-  --palette-blue-50: #eff6ff;
-  --palette-blue-100: #dbeafe;
-  --palette-blue-200: #bfdbfe;
-  --palette-blue-300: #93c5fd;
-  --palette-blue-400: #60a5fa;
-  --palette-blue-500: #3b82f6;
-  --palette-blue-600: #2563eb;
-  --palette-blue-700: #1d4ed8;
-  --palette-blue-800: #1e40af;
-  --palette-blue-900: #1e3a8a;
-  --palette-blue-950: #172554;
+  /* --- PALETTE: Editorial Minimal --- */
 
-  --palette-burnham-50: #ecfdf6;
-  --palette-burnham-100: #d1fae7;
-  --palette-burnham-200: #a7f3d4;
-  --palette-burnham-300: #6ee7bd;
-  --palette-burnham-400: #34d3a1;
-  --palette-burnham-500: #10b989;
-  --palette-burnham-600: #059670;
-  --palette-burnham-700: #04785d;
-  --palette-burnham-800: #065f4a;
-  --palette-burnham-900: #064e3e;
-  --palette-burnham-950: #022c24;
+  /* Ink (Deep Charcoal / Soft Black) */
+  --palette-ink-950: #050505;
+  --palette-ink-900: #0a0a0a;
+  --palette-ink-800: #171717;
+  --palette-ink-700: #262626;
 
+  /* Paper (Alabaster / Off-White) */
+  --palette-paper-50: #fafaf9;
+  --palette-paper-100: #f5f5f4;
+  --palette-paper-200: #e7e5e4;
+  --palette-paper-300: #d6d3d1;
 
+  /* Ash (Neutrals) */
+  --palette-ash-400: #a8a29e;
+  --palette-ash-500: #78716c;
+  --palette-ash-600: #57534e;
 
-  --palette-amber: #ffbe0b;
-  --palette-blaze: #fb5607;
-  --palette-neon: #ff006e;
-  --palette-violet: #8338ec;
-  --palette-azure: #3a86ff;
+  /* Accent: Burnished Gold */
+  --palette-gold-400: #dec168;
+  --palette-gold-500: #cda45e;
+  --palette-gold-600: #b08d55;
 
-
-  /* Reds */
-  --palette-red-500: #ef4444;
-
-  /* Greens */
-  --palette-green-400: #4ade80;
-  --palette-green-500: #22c55e;
-  --palette-green-600: #16a34a;
-  --palette-green-700: #15803d;
-
-  /* Grays */
-  --palette-gray-900: #09090b;
-  --palette-gray-850: #141414;
-  --palette-gray-800: #18181b;
-  --palette-gray-700: #333333;
-  --palette-gray-400: #808080;
-  --palette-gray-300: #b3b3b3;
-
-  /* Pure */
+  /* Utility */
   --palette-white: #ffffff;
-
   --palette-black: #000000;
+  --palette-red-500: #ef4444;
 }
 
 @theme {
-  /* ---------- PRIMARY (Actions, links, focus) ---------- */
-  --color-primary: var(--palette-burnham-500);
-  --color-primary-500: var(--palette-burnham-500);
-  --color-primary-600: var(--palette-burnham-600);
-  --color-primary-700: var(--palette-burnham-700);
+  /* ---------- TYPOGRAPHY ---------- */
+  --font-display: 'Clash Display', sans-serif;
+  --font-body: 'Satoshi', sans-serif;
 
-  /* ---------- STATUS ---------- */
-  --color-error-500: var(--palette-red-500);
-  --color-success-400: var(--palette-green-400);
-  --color-success-500: var(--palette-green-500);
-  --color-success-600: var(--palette-green-600);
-  --color-success-700: var(--palette-green-700);
+  /* ---------- COLORS (Semantic) ---------- */
 
-  /* ---------- SURFACES ---------- */
-  --color-background: var(--palette-black);
-  --color-surface: var(--palette-black);
-  --color-surface-raised: var(--palette-gray-900);
-  --color-surface-overlay: var(--palette-gray-850);
+  /* Backgrounds */
+  --color-background: var(--palette-ink-900);
+  --color-surface: var(--palette-ink-900);
+  --color-surface-raised: var(--palette-ink-800);
+  --color-surface-overlay: var(--palette-ink-800);
 
-  /* ---------- TEXT ---------- */
-  --color-foreground: var(--palette-white);
-  --color-muted: var(--palette-gray-300);
-  --color-subtle: var(--palette-gray-400);
+  /* Text / Foreground */
+  --color-foreground: var(--palette-paper-100);
+  --color-foreground-muted: var(--palette-ash-400);
+  --color-foreground-subtle: var(--palette-ash-600);
 
-  /* ---------- BORDERS ---------- */
-  --color-divider: var(--palette-gray-700);
-  --color-border: var(--palette-gray-700);
-  --color-border-muted: var(--palette-gray-400);
+  /* Primary / Brands */
+  --color-primary: var(--palette-gold-500);
+  --color-primary-foreground: var(--palette-ink-900);
+
+  /* Borders */
+  --color-border: var(--palette-ink-700);
+  --color-border-subtle: var(--palette-ink-800);
+  --color-divider: var(--palette-ink-800);
+
+  /* Status */
+  --color-destructive: var(--palette-red-500);
 
   /* ---------- RADIUS ---------- */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  /* Sharp interactions for editorial feel */
+  --radius-sm: 0px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
   --radius-full: 9999px;
 
   /* ---------- SHADOWS ---------- */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-
-  /* ---------- FONTS ---------- */
-  --font-body: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* ============================================================
@@ -118,14 +159,27 @@ html {
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
   /* Viewport Height Fallback */
   --visual-viewport-height: 100vh;
   min-height: var(--visual-viewport-height);
+}
+
+/* Headings use Clash Display */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  /* Default to semibold for headings */
+  letter-spacing: -0.01em;
 }
 
 @supports (height: 100dvh) {
@@ -143,31 +197,36 @@ body {
 }
 
 .focus-ring:focus-visible {
-  outline: 2px solid var(--color-primary-500);
+  outline: 1px solid var(--color-primary);
   outline-offset: 2px;
 }
 
 /* ============================================================
-   SCROLLBAR (OPTIONAL, CLEAN)
+   UTILITIES
    ============================================================ */
 
-/* Firefox */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
+/* Text Selection */
+::selection {
+  background-color: var(--palette-gold-500);
+  color: var(--palette-ink-900);
 }
 
-/* WebKit */
+/* Scrollbar (Minimal) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--palette-ink-700) transparent;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: var(--palette-ink-700);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-subtle);
+  background: var(--palette-ash-600);
 }
