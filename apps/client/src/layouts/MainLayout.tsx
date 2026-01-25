@@ -1,23 +1,32 @@
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import { Outlet } from 'react-router-dom'
-import { ProgressCircle } from '@daymark/ui'
 import { Sidebar } from '../components/Sidebar'
+import { MobileHeader } from '../components/MobileHeader'
+import { MobileNav } from '../components/MobileNav'
 
 export function MainLayout() {
+    const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+
     return (
-        <div className="flex h-screen bg-background">
-            {/* Desktop Sidebar */}
-            <div className="hidden lg:flex h-full">
+        <div className="flex h-screen bg-background flex-col lg:flex-row">
+            {/* Mobile Header - Visible only on small screens */}
+            <MobileHeader onOpenNav={() => setIsMobileNavOpen(true)} />
+
+            {/* Mobile Navigation Drawer */}
+            <MobileNav isOpen={isMobileNavOpen} onOpenChange={setIsMobileNavOpen} />
+
+            {/* Desktop Sidebar - Hidden on small screens */}
+            <div className="hidden lg:flex h-full border-r border-border">
                 <Sidebar />
             </div>
 
             {/* Main Content Area - Grows to fill available space */}
-            <main className="container mx-auto max-w-6xl px-4 lg:px-6">
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+            <main className="flex-1 overflow-auto relative">
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 max-w-5xl">
                     <Suspense
                         fallback={
-                            <div className="flex items-center justify-center min-h-[50vh]">
-                                <ProgressCircle size={32} />
+                            <div className="absolute top-0 left-0 w-full h-1 bg-surface-raised">
+                                <div className="h-full bg-primary animate-pulse w-1/3" />
                             </div>
                         }
                     >
@@ -25,20 +34,6 @@ export function MainLayout() {
                     </Suspense>
                 </div>
             </main>
-
-            {/* Footer - Always at bottom */}
-            {/* <footer className="w-full border-t border-border bg-surface">
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 sm:py-6">
-                        <p className="text-sm text-foreground-muted text-center sm:text-left">
-                            © {new Date().getFullYear()} Daymark. Build daily habits.
-                        </p>
-                        <nav className="flex items-center gap-4 sm:gap-6"> */}
-                            {/* Footer links */}
-                        {/* </nav>
-                    </div>
-                </div>
-            </footer> */}
         </div>
     )
 }

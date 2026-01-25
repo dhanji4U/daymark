@@ -56,7 +56,7 @@ export const TaskList = () => {
                         animate={{ opacity: 1 }}
                         className="text-foreground-subtle italic font-serif text-xl mt-10 grid place-content-center h-40 opacity-40 text-center"
                     >
-                        Nothing planned for this day.
+                        Your ritual begins here.
                     </motion.div>
                 )}
             </div>
