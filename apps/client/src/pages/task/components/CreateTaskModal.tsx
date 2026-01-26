@@ -68,7 +68,6 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
         //                     isRequired
         //                     className="w-full"
         //                 />
-
         //                 <DateField
         //                     name="date"
         //                     label="Date"
