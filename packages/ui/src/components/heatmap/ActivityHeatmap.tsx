@@ -5,6 +5,7 @@ import { Tooltip, tooltipProps } from '../Tooltip';
 export interface HeatmapData {
     date: string;
     count: number;
+    total?: number; // Optional for backward compatibility if needed, but we'll try to provide it
     level: 0 | 1 | 2 | 3 | 4;
 }
 
@@ -39,7 +40,7 @@ export const ActivityHeatmap = ({
     loading = false,
     showMonthLabels = true,
 }: ActivityHeatmapProps) => {
-    const formatTooltip = (activity: Activity): string => {
+    const formatTooltip = (activity: Activity & { total?: number }): string => {
         const date = new Date(activity.date);
         const formattedDate = date.toLocaleDateString('en-US', {
             weekday: 'short',
@@ -48,12 +49,15 @@ export const ActivityHeatmap = ({
             year: 'numeric',
         });
 
-        if (activity.count === 0) {
+        const customActivity = data.find(d => d.date === activity.date);
+        const completed = activity.count;
+        const total = customActivity?.total ?? activity.count;
+
+        if (total === 0) {
             return `No activity on ${formattedDate}`;
         }
 
-        const label = activity.count === 1 ? 'activity' : 'activities';
-        return `${activity.count} ${label} on ${formattedDate}`;
+        return `${completed} completed / ${total} total on ${formattedDate}`;
     };
 
     return (

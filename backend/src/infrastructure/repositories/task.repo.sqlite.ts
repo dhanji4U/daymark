@@ -1,6 +1,7 @@
 import { db } from "@/infrastructure/db/client.js";
 import { tasks } from "@/infrastructure/db/schema/tasks.js";
-import { eq } from "drizzle-orm";
+import { eq, like, and } from "drizzle-orm";
+
 
 export async function insertTask(task: {
   id: string;
@@ -15,7 +16,7 @@ export async function insertTask(task: {
 }
 
 export async function taskList() {
-  return await db.select().from(tasks);
+  return await db.select().from(tasks).where(eq(tasks.isDeleted, false));
 }
 
 export async function updateTask(id: string, updates: Partial<{ title: string; status: "pending" | "completed", isDeleted: boolean }>) {
@@ -23,5 +24,15 @@ export async function updateTask(id: string, updates: Partial<{ title: string; s
 }
 
 export async function deleteTask(id: string) {
-  return await db.delete(tasks).where(eq(tasks.id, id));
+  // Soft delete
+  return await db.update(tasks).set({ isDeleted: true }).where(eq(tasks.id, id));
+}
+
+export async function getTasksByYear(year: number) {
+  return await db.select().from(tasks).where(
+    and(
+      like(tasks.date, `${year}-%`),
+      eq(tasks.isDeleted, false)
+    )
+  );
 }

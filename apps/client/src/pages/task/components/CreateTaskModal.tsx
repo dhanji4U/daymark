@@ -1,9 +1,9 @@
+import { useState } from "react";
 import {
     Button,
     DateField,
     DatePicker,
     Dialog,
-    DialogTrigger,
     Form,
     Heading,
     Icons,
@@ -11,8 +11,7 @@ import {
     TextField
 } from "@daymark/ui";
 import { getToday } from "@daymark/core";
-import { useState } from "react";
-import { tasksApi } from "../../../lib/api/tasks.api";
+import { useCreateTask } from "@/features/tasks/queries";
 
 interface CreateTaskModalProps {
     onTaskCreated?: () => void;
@@ -20,32 +19,19 @@ interface CreateTaskModalProps {
 
 export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
     const [isOpen, setIsOpen] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
+    const createTaskMutation = useCreateTask();
+    const isLoading = createTaskMutation.isPending;
 
     async function handleSubmit(data: any) {
-        // e.preventDefault();
-        setIsLoading(true);
-        // const formData = new FormData(e.currentTarget);
         const title = data.title;
         const date = data.date;
+
         try {
-
-            const response = await tasksApi.createTask({
-                title,
-                date,
-                userId: "local"
-            });
-
-            console.log("response", response);
-
-            if (response.success) {
-                setIsOpen(false);
-                onTaskCreated?.();
-            }
+            await createTaskMutation.mutateAsync({ title, date, userId: "local" });
+            setIsOpen(false);
+            onTaskCreated?.();
         } catch (error) {
-            console.error("Failed to create task", error);
-        } finally {
-            setIsLoading(false);
+            console.error("Task creation failed:", error);
         }
     }
 
@@ -88,8 +74,8 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
         //         </Form>
         //     </Modal>
         // </DialogTrigger>
-        <DialogTrigger>
-            <Button variant="quiet" aria-label="New Task" onClick={() => setIsOpen(true)}>
+        <>
+            <Button variant="quiet" aria-label="New Task" onPress={() => setIsOpen(true)}>
                 New Task
             </Button>
             <Modal isOpen={isOpen} onOpenChange={setIsOpen}>
@@ -97,9 +83,9 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
                     <Heading slot="title" className="text-xl mt-0 text-foreground">Create Task</Heading>
                     <p className="text-sm text-muted">Enter your information to create a new task.</p>
                     <Form
-                        action={formData => {
+                        action={async (formData) => {
                             let data = Object.fromEntries(formData) as any;
-                            handleSubmit(data);
+                            await handleSubmit(data);
                         }}
                         className="py-4">
 
@@ -120,12 +106,14 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
                         />
 
                         <div className="flex gap-2 self-end">
-                            <Button type="reset" slot="close" variant="secondary">Cancel</Button>
-                            <Button type="submit" variant="primary">Submit</Button>
+                            <Button type="reset" slot="close" variant="secondary" onPress={() => setIsOpen(false)}>Cancel</Button>
+                            <Button type="submit" variant="primary" isDisabled={isLoading}>
+                                {isLoading ? "Creating..." : "Submit"}
+                            </Button>
                         </div>
                     </Form>
                 </Dialog>
             </Modal>
-        </DialogTrigger>
+        </>
     );
 }

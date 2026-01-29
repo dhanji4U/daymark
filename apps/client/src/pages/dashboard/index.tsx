@@ -1,6 +1,72 @@
 import { ActivityOverview, DailySnapshot, StatCard } from "./components";
+import { useConsistency } from "@/features/consistency/queries";
+import { useMemo } from "react";
 
 export default function Dashboard() {
+    const currentYear = new Date().getFullYear();
+    const { data: consistencyData = [] } = useConsistency(currentYear);
+
+    const stats = useMemo(() => {
+        const today = new Date();
+        const todayStr = today.toISOString().split("T")[0];
+
+        // Sort descending by date
+        const sortedData = [...consistencyData].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+        const tasksCompleted = consistencyData.reduce((acc, curr) => acc + curr.count, 0);
+        const activeDays = consistencyData.filter(d => d.count > 0).length;
+
+        // Completion Rate (Last 30 Days)
+        const past30Days = sortedData.filter(d => d.date <= todayStr).slice(0, 30);
+        const last30Completed = past30Days.reduce((acc, curr) => acc + curr.count, 0);
+        const last30Total = past30Days.reduce((acc, curr) => acc + (curr.total || 0), 0);
+        const completionRate = last30Total > 0 ? Math.round((last30Completed / last30Total) * 100) : 0;
+
+        // Current Streak
+        let streak = 0;
+        let startIndex = sortedData.findIndex(d => d.date === todayStr);
+
+        if (startIndex === -1) {
+            startIndex = sortedData.findIndex(d => d.date <= todayStr);
+        }
+
+        if (startIndex !== -1) {
+            // If today has no activity, checking yesterday for streak continuation
+            if (sortedData[startIndex].count === 0) {
+                // If today is 0, we check if the streak is "alive" from yesterday
+                // But generally streak counts consecutive active days.
+                // If today is 0, the current streak *ending today* is 0.
+                // But usually apps show "Current Streak" meaning "Streak leading up to today", 
+                // which often implies if you haven't done today's yet, it shows yesterday's streak.
+                // Let's implement: if today 0, check yesterday. If yesterday > 0, streak starts from yesterday.
+                const yesterday = new Date(today);
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = yesterday.toISOString().split("T")[0];
+
+                // If the data matches yesterday, move index
+                if (sortedData[startIndex + 1] && sortedData[startIndex + 1].date === yesterdayStr) {
+                    startIndex++;
+                }
+            }
+
+            for (let i = startIndex; i < sortedData.length; i++) {
+                if (sortedData[i].count > 0) {
+                    streak++;
+                } else {
+                    // Break on first zero day
+                    break;
+                }
+            }
+        }
+
+        return {
+            tasksCompleted,
+            activeDays,
+            completionRate,
+            streak
+        };
+    }, [consistencyData]);
+
     return (
         <div className="space-y-6 lg:space-y-8">
 
@@ -10,24 +76,24 @@ export default function Dashboard() {
 
                 <StatCard
                     label="Current Streak"
-                    value="12"
+                    value={stats.streak.toString()}
                     subtext="days"
                 />
                 <StatCard
-                    label="Total Days"
-                    value="48"
+                    label="Active Days"
+                    value={stats.activeDays.toString()}
                 />
                 <StatCard
                     label="Completion Rate"
-                    value="94%"
+                    value={`${stats.completionRate}%`}
                     subtext="last 30 days"
                 />
                 <StatCard
                     label="Tasks Completed"
-                    value="142"
+                    value={stats.tasksCompleted.toString()}
                 />
             </div>
-            
+
             <ActivityOverview />
         </div>
     )

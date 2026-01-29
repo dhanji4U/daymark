@@ -1,37 +1,31 @@
+import { useState, useMemo } from "react";
 import { ActivityHeatmap, Select, SelectItem, type HeatmapData } from "@daymark/ui";
-import { useState } from "react";
-
-// Generate sample data for the current year
-const generateSampleData = (): HeatmapData[] => {
-    const data: HeatmapData[] = [];
-    const start = new Date("2026-01-01");
-    const end = new Date("2026-12-31");
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-        const currentDate = new Date(d);
-        currentDate.setHours(0, 0, 0, 0);
-
-        const isFuture = currentDate > today;
-        const count = isFuture ? 0 : Math.floor(Math.random() * 10);
-        const level = count === 0 ? 0 : (Math.min(4, Math.floor(count / 2.5)) as 0 | 1 | 2 | 3 | 4);
-
-        data.push({
-            date: d.toISOString().split("T")[0],
-            count,
-            level,
-        });
-    }
-
-    return data;
-};
-
-const allData = generateSampleData();
+import { useConsistency } from "@/features/consistency/queries";
 
 export function ActivityOverview() {
-
     const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
+
+    const { data: apiData, isLoading } = useConsistency(selectedYear);
+
+    // Generate valid empty data for the year to prevent "Activity data must not be empty" error during loading
+    const displayData = useMemo(() => {
+        if (apiData && apiData.length > 0) return apiData;
+
+        const data: HeatmapData[] = [];
+        const start = new Date(`${selectedYear}-01-01`);
+        const end = new Date(`${selectedYear}-12-31`);
+
+        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+            data.push({
+                date: d.toISOString().split("T")[0],
+                count: 0,
+                total: 0,
+                level: 0,
+            });
+        }
+        return data;
+    }, [apiData, selectedYear]);
+
     return (
         <section className="p-4 md:p-6 bg-surface rounded-xl border border-border h-full">
 
@@ -45,14 +39,21 @@ export function ActivityOverview() {
                     </div>
                 </div>
 
-                <Select>
-                    <SelectItem>2026</SelectItem>
-                    <SelectItem>2025</SelectItem>
-                    <SelectItem>2024</SelectItem>
+                <Select
+                    value={selectedYear}
+                    onChange={(key) => setSelectedYear(Number(key))}
+                    aria-label="Select Year"
+                >
+                    <SelectItem id={2026}>2026</SelectItem>
+                    <SelectItem id={2025}>2025</SelectItem>
+                    <SelectItem id={2024}>2024</SelectItem>
                 </Select>
             </div>
 
-            <ActivityHeatmap data={allData} />
+            <ActivityHeatmap
+                data={displayData}
+                loading={isLoading}
+            />
         </section>
     );
 }

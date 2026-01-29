@@ -5,12 +5,12 @@ export const tasksApi = {
     // TODO: Add task methods here
     createTask: async (task: Task) => {
         const response = await api.post('/tasks/create', task);
-        return response.data;
+        return response.data; // Usually just success info
     },
 
     taskList: async () => {
         const response = await api.get('/tasks');
-        return response.data.tasks;
+        return response.data.data.tasks;
     },
 
     updateTask: async (id: string, updates: any) => {
