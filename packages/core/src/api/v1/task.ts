@@ -4,6 +4,15 @@ export interface CreateTaskInput {
     userId?: string;
 }
 
+export interface Task {
+    id: string;
+    title: string;
+    date: string;
+    userId: string;
+    status: "pending" | "completed";
+    isDeleted: boolean;
+}
+
 export interface TaskResponse {
     id: string;
     title: string;

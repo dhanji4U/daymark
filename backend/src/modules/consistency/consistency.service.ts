@@ -1,14 +1,17 @@
-import { getTasksByYear } from "@/infrastructure/repositories/task.repo.sqlite.js";
+import type { ITaskRepository } from "@/modules/tasks/task.interface.js";
 import type { IConsistencyService, ConsistencyData } from "./consistency.interface.js";
+import type { Task } from "@daymark/core";
 
-export const consistencyService: IConsistencyService = {
-    getConsistencyData: async (year: number): Promise<ConsistencyData[]> => {
-        const tasks = await getTasksByYear(year);
+export class ConsistencyService implements IConsistencyService {
+    constructor(private taskRepository: ITaskRepository) { }
+
+    async getConsistencyData(year: number): Promise<ConsistencyData[]> {
+        const tasks = await this.taskRepository.findByYear(year);
 
         const tasksByDate: Record<string, { total: number; completed: number }> = {};
 
         // Aggregate tasks by date
-        tasks.forEach((task) => {
+        tasks.forEach((task: Task) => {
             const date = task.date;
             if (!tasksByDate[date]) {
                 tasksByDate[date] = { total: 0, completed: 0 };
@@ -55,5 +58,5 @@ export const consistencyService: IConsistencyService = {
         }
 
         return result;
-    },
-};
+    }
+}

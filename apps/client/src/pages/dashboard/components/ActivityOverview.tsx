@@ -27,7 +27,7 @@ export function ActivityOverview() {
     }, [apiData, selectedYear]);
 
     return (
-        <section className="p-4 md:p-6 bg-surface rounded-xl border border-border h-full">
+        <section className="p-4 md:p-6 rounded-2xl border border-white/5 bg-surface/30 backdrop-blur-lg h-full">
 
             <div className="sm:grid sm:grid-cols-2 md:flex items-center md:justify-between justify-start mb-4 md:mb-6">
                 <div className="flex items-center justify-start gap-2">
@@ -45,8 +45,8 @@ export function ActivityOverview() {
                     aria-label="Select Year"
                 >
                     <SelectItem id={2026}>2026</SelectItem>
-                    <SelectItem id={2025}>2025</SelectItem>
-                    <SelectItem id={2024}>2024</SelectItem>
+                    {/* <SelectItem id={2025}>2025</SelectItem>
+                    <SelectItem id={2024}>2024</SelectItem> */}
                 </Select>
             </div>
 

@@ -1,9 +1,8 @@
 import { Router } from "express";
-import { consistencyService } from "@/modules/consistency/consistency.service.js";
-import { ConsistencyController } from "@/interfaces/http/controllers/consistency.controller.js";
+import { consistencyController } from "@/modules/consistency/consistency.module.js";
 
 const router = Router();
-const controller = new ConsistencyController(consistencyService);
+const controller = consistencyController;
 
 router.get("/", controller.getConsistencyData);
 

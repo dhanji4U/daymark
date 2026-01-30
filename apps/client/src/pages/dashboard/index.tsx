@@ -1,6 +1,7 @@
 import { ActivityOverview, DailySnapshot, StatCard } from "./components";
 import { useConsistency } from "@/features/consistency/queries";
 import { useMemo } from "react";
+import { motion } from "framer-motion";
 
 export default function Dashboard() {
     const currentYear = new Date().getFullYear();
@@ -68,33 +69,49 @@ export default function Dashboard() {
     }, [consistencyData]);
 
     return (
-        <div className="space-y-6 lg:space-y-8">
+        <motion.div
+            className="space-y-6 lg:space-y-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, staggerChildren: 0.1 }}
+        >
 
-            <DailySnapshot />
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+                <DailySnapshot />
+            </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-
-                <StatCard
-                    label="Current Streak"
-                    value={stats.streak.toString()}
-                    subtext="days"
-                />
-                <StatCard
-                    label="Active Days"
-                    value={stats.activeDays.toString()}
-                />
-                <StatCard
-                    label="Completion Rate"
-                    value={`${stats.completionRate}%`}
-                    subtext="last 30 days"
-                />
-                <StatCard
-                    label="Tasks Completed"
-                    value={stats.tasksCompleted.toString()}
-                />
+                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
+                    <StatCard
+                        label="Current Streak"
+                        value={stats.streak.toString()}
+                        subtext="days"
+                    />
+                </motion.div>
+                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }}>
+                    <StatCard
+                        label="Active Days"
+                        value={stats.activeDays.toString()}
+                    />
+                </motion.div>
+                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }}>
+                    <StatCard
+                        label="Completion Rate"
+                        value={`${stats.completionRate}%`}
+                        subtext="last 30 days"
+                    />
+                </motion.div>
+                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5 }}>
+                    <StatCard
+                        label="Tasks Completed"
+                        value={stats.tasksCompleted.toString()}
+                    />
+                </motion.div>
             </div>
 
-            <ActivityOverview />
-        </div>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
+                <ActivityOverview />
+            </motion.div>
+        </motion.div>
     )
 }

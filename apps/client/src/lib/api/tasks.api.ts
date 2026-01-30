@@ -1,9 +1,9 @@
 import { api } from './axios';
-import type { Task } from '@daymark/core';
+import type { CreateTaskInput } from '@daymark/core';
 
 export const tasksApi = {
     // TODO: Add task methods here
-    createTask: async (task: Task) => {
+    createTask: async (task: CreateTaskInput) => {
         const response = await api.post('/tasks/create', task);
         return response.data; // Usually just success info
     },

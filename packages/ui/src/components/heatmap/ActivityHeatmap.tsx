@@ -5,7 +5,7 @@ import { Tooltip, tooltipProps } from '../Tooltip';
 export interface HeatmapData {
     date: string;
     count: number;
-    total?: number; // Optional for backward compatibility if needed, but we'll try to provide it
+    total: number;
     level: 0 | 1 | 2 | 3 | 4;
 }
 

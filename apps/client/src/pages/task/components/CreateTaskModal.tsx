@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     Button,
     DateField,
@@ -22,14 +22,22 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
     const createTaskMutation = useCreateTask();
     const isLoading = createTaskMutation.isPending;
 
+    // Close modal when mutation succeeds
+    useEffect(() => {
+        if (createTaskMutation.isSuccess) {
+            setIsOpen(false);
+            onTaskCreated?.();
+            createTaskMutation.reset(); // Reset mutation state for next use
+        }
+    }, [createTaskMutation.isSuccess, onTaskCreated, createTaskMutation]);
+
     async function handleSubmit(data: any) {
         const title = data.title;
         const date = data.date;
 
         try {
             await createTaskMutation.mutateAsync({ title, date, userId: "local" });
-            setIsOpen(false);
-            onTaskCreated?.();
+            // Modal close is now handled by useEffect above
         } catch (error) {
             console.error("Task creation failed:", error);
         }

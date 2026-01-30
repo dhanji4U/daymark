@@ -1,13 +1,14 @@
 import { Router } from "express";
-import { taskService } from "@/modules/tasks/task.service.js";
-import { TasksController } from "@/interfaces/http/controllers/tasks.controller.js";
+import { tasksController } from "@/modules/tasks/tasks.module.js";
+import { validate } from "@/common/middleware/validation.js";
+import { createTaskSchema, updateTaskSchema, taskIdSchema } from "@/modules/tasks/task.schema.js";
 
 const router = Router();
-const controller = new TasksController(taskService);
+const controller = tasksController;
 
-router.post("/create", controller.create);
+router.post("/create", validate(createTaskSchema), controller.create);
 router.get("/", controller.list);
-router.patch("/:id", controller.update);
-router.delete("/:id", controller.delete);
+router.patch("/:id", validate(updateTaskSchema), controller.update);
+router.delete("/:id", validate(taskIdSchema), controller.delete);
 
 export default router;

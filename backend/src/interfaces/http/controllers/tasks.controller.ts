@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "@/common/response.js";
 import type { ITaskService } from "@/modules/tasks/task.interface.js";
+import { logger } from "@/infrastructure/logger/index.js";
 
 export class TasksController {
     constructor(private taskService: ITaskService) { }
@@ -11,7 +12,7 @@ export class TasksController {
             const task = await this.taskService.createTask({ title, date, userId });
             sendResponse(res, 201, "TASK.CREATED_SUCCESS", task);
         } catch (error) {
-            console.error("Error creating task:", error);
+            logger.error("Error creating task", error);
             sendResponse(res, 500, "TASK.CREATE_FAILED");
         }
     }
@@ -21,7 +22,7 @@ export class TasksController {
             const tasks = await this.taskService.getTaskList();
             sendResponse(res, 200, "TASK.FETCH_SUCCESS", { tasks });
         } catch (error) {
-            console.error("Error fetching tasks:", error);
+            logger.error("Error fetching tasks", error);
             sendResponse(res, 500, "TASK.FETCH_FAILED");
         }
     }
@@ -33,7 +34,7 @@ export class TasksController {
             await this.taskService.updateTask(id as string, updates);
             sendResponse(res, 200, "TASK.UPDATE_SUCCESS");
         } catch (error) {
-            console.error("Error updating task:", error);
+            logger.error("Error updating task", error);
             sendResponse(res, 500, "TASK.UPDATE_FAILED");
         }
     }
@@ -44,7 +45,7 @@ export class TasksController {
             await this.taskService.deleteTask(id as string);
             sendResponse(res, 200, "TASK.DELETE_SUCCESS");
         } catch (error) {
-            console.error("Error deleting task:", error);
+            logger.error("Error deleting task", error);
             sendResponse(res, 500, "TASK.DELETE_FAILED");
         }
     }
