@@ -49,5 +49,10 @@ apps/*/pnpm-lock.yaml
 packages/*/pnpm-lock.yaml
 
 # agent
-.github
 .agent
+.agents
+.claude
+.cursor
+.gemini
+.opencode
+.github
