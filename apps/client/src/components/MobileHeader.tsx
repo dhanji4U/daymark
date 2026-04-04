@@ -8,8 +8,8 @@ export const MobileHeader = ({ onOpenNav }: MobileHeaderProps) => {
     return (
         <header className="flex lg:hidden items-center justify-between px-6 py-4 border-b border-white/5 bg-surface/30 backdrop-blur-xl sticky top-0 z-40 transition-all duration-300">
             <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-lg bg-linear-to-br from-primary to-primary/50 flex items-center justify-center">
-                    <div className="h-4 w-4 bg-white rounded-sm" />
+                <div className="h-8 w-8 rounded-full bg-linear-to-br from-primary to-primary/50 flex items-center justify-center">
+                    <img src="/assets/images/logo.png" alt="Daymark Logo" className="rounded-full w-full h-full" />
                 </div>
                 <h1 className="text-xl font-bold font-display tracking-tight text-white">Daymark</h1>
             </div>

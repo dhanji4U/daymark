@@ -35,8 +35,8 @@ export const MobileNav = ({ isOpen, onOpenChange }: MobileNavProps) => {
                         <>
                             <div className="flex items-center justify-between mb-8 pl-2">
                                 <div className="flex items-center gap-3">
-                                    <div className="h-8 w-8 rounded-lg bg-linear-to-br from-primary to-primary/50 flex items-center justify-center">
-                                        <div className="h-4 w-4 bg-white rounded-sm" />
+                                    <div className="h-8 w-8 rounded-full bg-linear-to-br from-primary to-primary/50 flex items-center justify-center">
+                                        <img src="/assets/images/logo.png" alt="Daymark Logo" className="rounded-full w-full h-full" />
                                     </div>
                                     <h2 className="text-xl font-bold font-display tracking-tight text-white">Daymark</h2>
                                 </div>
