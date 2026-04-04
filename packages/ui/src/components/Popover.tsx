@@ -13,7 +13,7 @@ export interface PopoverProps extends Omit<AriaPopoverProps, 'children'> {
 }
 
 const styles = tv({
-    base: 'font-body bg-surface backdrop-blur-2xl backdrop-saturate-200 forced-colors:bg-[Canvas] shadow-2xl rounded-xl bg-clip-padding border border-divider text-foreground outline-0',
+    base: 'font-body bg-surface backdrop-blur-2xl backdrop-saturate-200 forced-colors:bg-[Canvas] rounded-xl bg-clip-padding border border-divider text-foreground outline-0',
     variants: {
         isEntering: {
             true: 'animate-in fade-in placement-bottom:slide-in-from-top-1 placement-top:slide-in-from-bottom-1 placement-left:slide-in-from-right-1 placement-right:slide-in-from-left-1 ease-out duration-200'

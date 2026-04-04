@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace this with your production domain before launch.
+Sitemap: https://daymark.app/sitemap.xml

@@ -1,0 +1,17 @@
+{
+  "name": "Daymark",
+  "short_name": "Daymark",
+  "description": "A local-first desktop task app for calm daily planning, completion, and consistency.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ export const MobileNav = ({ isOpen, onOpenChange }: MobileNavProps) => {
         >
             <Modal
                 className={({ isEntering, isExiting }) => `
-                    fixed inset-y-0 left-0 w-[85%] max-w-sm bg-surface/80 backdrop-blur-3xl border-r border-white/10 shadow-2xl p-6 flex flex-col h-full
+                    fixed inset-y-0 left-0 w-[85%] max-w-sm bg-surface/80 backdrop-blur-3xl border-r border-white/10 p-6 flex flex-col h-full
                     ${isEntering ? "animate-in slide-in-from-left duration-300 ease-out" : ""}
                     ${isExiting ? "animate-out slide-out-to-left duration-200 ease-in" : ""}
                 `}
@@ -35,7 +35,7 @@ export const MobileNav = ({ isOpen, onOpenChange }: MobileNavProps) => {
                         <>
                             <div className="flex items-center justify-between mb-8 pl-2">
                                 <div className="flex items-center gap-3">
-                                    <div className="h-8 w-8 rounded-lg bg-linear-to-br from-primary to-primary/50 flex items-center justify-center shadow-lg shadow-primary/20">
+                                    <div className="h-8 w-8 rounded-lg bg-linear-to-br from-primary to-primary/50 flex items-center justify-center">
                                         <div className="h-4 w-4 bg-white rounded-sm" />
                                     </div>
                                     <h2 className="text-xl font-bold font-display tracking-tight text-white">Daymark</h2>
@@ -58,7 +58,7 @@ export const MobileNav = ({ isOpen, onOpenChange }: MobileNavProps) => {
                                             <div className={cn(
                                                 "relative flex items-center gap-4 px-4 py-3 text-base font-medium rounded-xl transition-all duration-300 overflow-hidden",
                                                 isActive
-                                                    ? "text-primary bg-primary/10 shadow-inner"
+                                                    ? "text-primary bg-primary/10"
                                                     : "text-foreground-muted hover:text-foreground hover:bg-white/5"
                                             )}>
                                                 {isActive && (
@@ -75,7 +75,7 @@ export const MobileNav = ({ isOpen, onOpenChange }: MobileNavProps) => {
                                                 <span className="relative z-10">{item.label}</span>
 
                                                 {isActive && (
-                                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full shadow-[0_0_10px_purple]" />
+                                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full" />
                                                 )}
                                             </div>
                                         </Link>

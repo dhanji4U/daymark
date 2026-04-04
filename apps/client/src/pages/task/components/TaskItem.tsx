@@ -1,20 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button, Icons, MenuTrigger, Menu, MenuItem } from "@daymark/ui";
-
-interface Task {
-    id: string;
-    title: string;
-    status: "pending" | "completed";
-    date: string;
-}
+import type { Task } from "@daymark/core";
 
 interface TaskItemProps {
     task: Task;
     hoveredTaskId: string | null;
     isEditing: boolean;
     setHoveredTaskId: (id: string | null) => void;
-    onToggleStatus: (id: string, status: string) => void;
+    onToggleStatus: (id: string, status: Task["status"]) => void;
     onUpdate: (id: string, title: string) => void;
     onDeleteTrigger: (id: string) => void;
     onEditTrigger: (id: string) => void;
@@ -32,6 +26,8 @@ export const TaskItem = ({
     onEditTrigger,
     onCancelEdit
 }: TaskItemProps) => {
+    const [isActionHintVisible, setIsActionHintVisible] = useState(false);
+    const nextStatusLabel = task.status === "completed" ? "Mark as pending" : "Mark as complete";
 
     return (
         <motion.div
@@ -43,15 +39,37 @@ export const TaskItem = ({
             onMouseLeave={() => setHoveredTaskId(null)}
             className="group relative flex items-baseline gap-6"
         >
-            {/* Status Indicator */}
-            <button
-                onClick={() => onToggleStatus(task.id, task.status)}
-                className={`w-3 h-3 rounded-full mt-2.5 transition-all duration-300 flex-shrink-0 cursor-pointer focus:outline-none ${task.status === "completed"
-                        ? "bg-primary"
-                        : "bg-surface-raised group-hover:bg-primary/50"
-                    }`}
-                aria-label={task.status === "completed" ? "Mark as pending" : "Mark as complete"}
-            />
+            <div
+                className="relative flex-shrink-0 mt-2.5"
+                onMouseEnter={() => setIsActionHintVisible(true)}
+                onMouseLeave={() => setIsActionHintVisible(false)}
+            >
+                {/* Status Indicator */}
+                <button
+                    onClick={() => onToggleStatus(task.id, task.status)}
+                    className={`w-3 h-3 rounded-full transition-all duration-300 flex-shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${task.status === "completed"
+                            ? "bg-primary"
+                            : "bg-surface-raised group-hover:bg-primary/50"
+                        }`}
+                    aria-label={nextStatusLabel}
+                    aria-describedby={`task-action-hint-${task.id}`}
+                />
+
+                {isActionHintVisible && (
+                    <div
+                        id={`task-action-hint-${task.id}`}
+                        role="tooltip"
+                        className="hidden sm:block absolute left-5 top-1/2 -translate-y-1/2 z-20 min-w-40 rounded-xl border border-white/10 bg-surface/90 backdrop-blur-xl px-3 py-2 shadow-xl shadow-black/20"
+                    >
+                        <p className="text-xs font-medium text-foreground">
+                            {nextStatusLabel}
+                        </p>
+                        <p className="mt-1 text-[11px] text-foreground-muted">
+                            Click the dot or use the menu for more actions.
+                        </p>
+                    </div>
+                )}
+            </div>
 
             {/* Task Content */}
             <div className="flex-1 relative pb-2">
@@ -70,15 +88,17 @@ export const TaskItem = ({
             </div>
 
             {/* Actions Menu */}
-            <div className={`flex items-center gap-2 transition-opacity duration-300 ${hoveredTaskId === task.id ? 'opacity-100' : 'opacity-0'}`}>
+            <div className={`flex items-center gap-2 transition-opacity duration-300 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 ${hoveredTaskId === task.id ? 'sm:opacity-100' : ''}`}>
                 <MenuTrigger>
                     <Button variant="quiet" className="text-foreground-muted hover:text-primary p-2">
                         <Icons.DotsHorizontalIcon className="w-5 h-5" />
                     </Button>
                     <Menu onAction={(key) => {
+                        if (key === 'toggle') onToggleStatus(task.id, task.status);
                         if (key === 'delete') onDeleteTrigger(task.id);
                         if (key === 'edit') onEditTrigger(task.id);
                     }}>
+                        <MenuItem id="toggle">{task.status === "completed" ? "Mark pending" : "Mark complete"}</MenuItem>
                         <MenuItem id="edit">Edit</MenuItem>
                         <MenuItem id="delete" className="text-destructive hover:bg-destructive/10">Delete</MenuItem>
                     </Menu>

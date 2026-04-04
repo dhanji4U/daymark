@@ -1,5 +1,4 @@
 import { Check, Minus } from 'lucide-react';
-import React from 'react';
 import { Checkbox as AriaCheckbox, CheckboxProps as AriaCheckboxProps, composeRenderProps } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 import { focusRing } from '../lib/utils';

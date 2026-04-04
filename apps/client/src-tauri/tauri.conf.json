@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "daymark-app",
+  "productName": "daymark",
   "version": "0.1.0",
   "identifier": "com.mihshoo.daymark.app",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "daymark-app",
+        "title": "daymark",
         "width": 800,
         "height": 600
       }

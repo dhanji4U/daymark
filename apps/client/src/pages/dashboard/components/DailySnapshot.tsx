@@ -21,13 +21,13 @@ export const DailySnapshot = () => {
     const allCompleted = hasTasks && remaining === 0;
 
     return (
-        <section className="relative overflow-hidden rounded-2xl bg-linear-to-br from-surface to-surface/50 p-6 md:p-8 border border-white/5 shadow-2xl backdrop-blur-xl">
+        <section className="relative overflow-hidden rounded-2xl bg-linear-to-br from-surface to-surface/50 p-6 md:p-8 border border-white/5 backdrop-blur-xl">
             {/* Decorative background glow */}
             <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
 
             <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div>
-                    <h2 className="text-4xl font-bold tracking-tight text-white drop-shadow-sm leading-tight">
+                    <h2 className="text-4xl font-bold tracking-tight text-white leading-tight">
                         {formattedDate}
                     </h2>
                     <p className="text-lg text-foreground-muted mt-2 font-light tracking-wide">
@@ -40,7 +40,7 @@ export const DailySnapshot = () => {
                 </div>
 
                 <Link href="/task">
-                    <Button variant="primary" className="px-6 py-3 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300">
+                    <Button variant="primary" className="px-6 py-3 transition-all duration-300">
                         Go to Tasks
                     </Button>
                 </Link>

@@ -39,6 +39,9 @@ export const TaskHeader = ({ selectedDate, onDateChange, onPrevDay, onNextDay }:
                         Today's Rituals
                     </motion.div>
                 )}
+                <p className="mt-3 ml-1 text-xs text-foreground-muted">
+                    Shortcuts: Cmd/Ctrl+N new task, Cmd/Ctrl+Arrow keys change day, Cmd/Ctrl+, settings
+                </p>
             </div>
 
             {/* Navigation: Minimal Arrows */}

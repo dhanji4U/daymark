@@ -1,8 +1,7 @@
-import React from 'react';
 import { FieldErrorProps, Group, GroupProps, InputProps, LabelProps, FieldError as RACFieldError, Input as RACInput, Label as RACLabel, Text, TextProps, composeRenderProps } from "react-aria-components";
 import { twMerge } from 'tailwind-merge';
 import { tv } from 'tailwind-variants';
-import { composeTailwindRenderProps, focusRing } from "../lib/utils";
+import { composeTailwindRenderProps } from "../lib/utils";
 
 export function Label(props: LabelProps) {
     return <RACLabel {...props} className={twMerge('font-body text-sm text-muted font-medium cursor-default w-fit', props.className)} />;

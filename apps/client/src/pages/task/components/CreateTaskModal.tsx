@@ -1,12 +1,10 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import {
     Button,
-    DateField,
     DatePicker,
     Dialog,
     Form,
     Heading,
-    Icons,
     Modal,
     TextField
 } from "@daymark/ui";
@@ -14,22 +12,23 @@ import { getToday } from "@daymark/core";
 import { useCreateTask } from "@/features/tasks/queries";
 
 interface CreateTaskModalProps {
+    isOpen: boolean;
+    onOpenChange: (isOpen: boolean) => void;
     onTaskCreated?: () => void;
 }
 
-export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
-    const [isOpen, setIsOpen] = useState(false);
+export function CreateTaskModal({ isOpen, onOpenChange, onTaskCreated }: CreateTaskModalProps) {
     const createTaskMutation = useCreateTask();
     const isLoading = createTaskMutation.isPending;
 
     // Close modal when mutation succeeds
     useEffect(() => {
         if (createTaskMutation.isSuccess) {
-            setIsOpen(false);
+            onOpenChange(false);
             onTaskCreated?.();
             createTaskMutation.reset(); // Reset mutation state for next use
         }
-    }, [createTaskMutation.isSuccess, onTaskCreated, createTaskMutation]);
+    }, [createTaskMutation.isSuccess, onTaskCreated, createTaskMutation, onOpenChange]);
 
     async function handleSubmit(data: any) {
         const title = data.title;
@@ -83,10 +82,10 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
         //     </Modal>
         // </DialogTrigger>
         <>
-            <Button variant="quiet" aria-label="New Task" onPress={() => setIsOpen(true)}>
+            <Button variant="quiet" aria-label="New Task" onPress={() => onOpenChange(true)}>
                 New Task
             </Button>
-            <Modal isOpen={isOpen} onOpenChange={setIsOpen}>
+            <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
                 <Dialog>
                     <Heading slot="title" className="text-xl mt-0 text-foreground">Create Task</Heading>
                     <p className="text-sm text-muted">Enter your information to create a new task.</p>
@@ -114,7 +113,7 @@ export function CreateTaskModal({ onTaskCreated }: CreateTaskModalProps) {
                         />
 
                         <div className="flex gap-2 self-end">
-                            <Button type="reset" slot="close" variant="secondary" onPress={() => setIsOpen(false)}>Cancel</Button>
+                            <Button type="reset" slot="close" variant="secondary" onPress={() => onOpenChange(false)}>Cancel</Button>
                             <Button type="submit" variant="primary" isDisabled={isLoading}>
                                 {isLoading ? "Creating..." : "Submit"}
                             </Button>

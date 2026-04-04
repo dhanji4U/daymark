@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CreateTaskModal, TaskHeader, TaskItem, DeleteTaskModal } from "./components";
 import { useTasks, useUpdateTask, useDeleteTask } from "@/features/tasks/queries";
-import { getNextDay, getPreviousDay, getToday } from "@daymark/core";
+import { useNavigate } from "react-router-dom";
+import { getNextDay, getPreviousDay, getToday, type Task } from "@daymark/core";
 
 export const TaskList = () => {
     // 1. Local UI State
@@ -10,6 +11,8 @@ export const TaskList = () => {
     const [hoveredTaskId, setHoveredTaskId] = useState<string | null>(null);
     const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
     const [taskToDelete, setTaskToDelete] = useState<string | null>(null);
+    const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
+    const navigate = useNavigate();
 
     // 2. Query Hooks
     const { data: allTasks = [] } = useTasks();
@@ -18,11 +21,54 @@ export const TaskList = () => {
 
     // 3. Derived State
     // 3. Derived State
-    const filteredTasks = allTasks.filter((t: any) => t.date === selectedDate.toString());
+    const filteredTasks = allTasks.filter((task: Task) => task.date === selectedDate.toString());
 
     // 4. Handlers
     const handlePreviousDay = () => setSelectedDate(prev => getPreviousDay(prev));
     const handleNextDay = () => setSelectedDate(prev => getNextDay(prev));
+
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.defaultPrevented) return;
+
+            const isMetaOrCtrl = event.metaKey || event.ctrlKey;
+            const target = event.target as HTMLElement | null;
+            const isTypingTarget =
+                target?.tagName === "INPUT" ||
+                target?.tagName === "TEXTAREA" ||
+                target?.isContentEditable;
+
+            if (isTypingTarget && !isMetaOrCtrl) {
+                return;
+            }
+
+            if (isMetaOrCtrl && event.key.toLowerCase() === "n") {
+                event.preventDefault();
+                setIsCreateTaskOpen(true);
+                return;
+            }
+
+            if (isMetaOrCtrl && event.key === "ArrowLeft") {
+                event.preventDefault();
+                handlePreviousDay();
+                return;
+            }
+
+            if (isMetaOrCtrl && event.key === "ArrowRight") {
+                event.preventDefault();
+                handleNextDay();
+                return;
+            }
+
+            if (isMetaOrCtrl && event.key === ",") {
+                event.preventDefault();
+                navigate("/settings");
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [navigate]);
 
     const handleToggleStatus = async (taskId: string, currentStatus: string) => {
         const newStatus = currentStatus === "completed" ? "pending" : "completed";
@@ -91,7 +137,10 @@ export const TaskList = () => {
 
             {/* Float/Fixed "Signature" Create Action */}
             <div className="fixed bottom-10 right-10 md:bottom-20 md:right-20">
-                <CreateTaskModal />
+                <CreateTaskModal
+                    isOpen={isCreateTaskOpen}
+                    onOpenChange={setIsCreateTaskOpen}
+                />
             </div>
 
             {/* Delete Confirmation Modal */}

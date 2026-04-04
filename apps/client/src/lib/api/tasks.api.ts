@@ -1,25 +1,27 @@
-import { api } from './axios';
-import type { CreateTaskInput } from '@daymark/core';
+import { invoke } from "@tauri-apps/api/core";
+import type { CreateTaskInput, Task, UpdateTaskInput } from "@daymark/core";
+import type { CommandResponse, TaskListData } from "./types";
+
+type CreateTaskResponse = CommandResponse<Task>;
+type UpdateTaskResponse = CommandResponse<Task>;
+type DeleteTaskResponse = CommandResponse<null>;
+type ListTaskResponse = CommandResponse<TaskListData<Task>>;
 
 export const tasksApi = {
-    // TODO: Add task methods here
     createTask: async (task: CreateTaskInput) => {
-        const response = await api.post('/tasks/create', task);
-        return response.data; // Usually just success info
+        return await invoke<CreateTaskResponse>("create_task", { input: task });
     },
 
     taskList: async () => {
-        const response = await api.get('/tasks');
-        return response.data.data.tasks;
+        const response = await invoke<ListTaskResponse>("list_tasks");
+        return response.data?.tasks ?? [];
     },
 
-    updateTask: async (id: string, updates: any) => {
-        const response = await api.patch(`/tasks/${id}`, updates);
-        return response.data;
+    updateTask: async (id: string, updates: UpdateTaskInput) => {
+        return await invoke<UpdateTaskResponse>("update_task", { id, updates });
     },
 
     deleteTask: async (id: string) => {
-        const response = await api.delete(`/tasks/${id}`);
-        return response.data;
+        return await invoke<DeleteTaskResponse>("delete_task", { id });
     },
 };

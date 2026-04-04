@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Daymark is a local-first desktop task app for calm daily planning, completion, and consistency without timers or cloud accounts." />
+    <meta name="keywords" content="Daymark, task app, desktop task app, local-first productivity, offline tasks, consistency tracker, open source task manager" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:site_name" content="Daymark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Daymark - Task-first desktop planning" />
+    <meta property="og:description" content="A calm, local-first desktop task app for planning, finishing, and staying consistent without timers or cloud accounts." />
+    <meta property="og:image" content="./icon.svg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Daymark - Task-first desktop planning" />
+    <meta name="twitter:description" content="A calm, local-first desktop task app for planning, finishing, and staying consistent without timers or cloud accounts." />
+    <meta name="application-name" content="Daymark" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Daymark - Task-first desktop planning</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @font-face {
+        font-family: 'Clash Display';
+        src: url('../../packages/ui/public/fonts/clash-display/ClashDisplay-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Clash Display';
+        src: url('../../packages/ui/public/fonts/clash-display/ClashDisplay-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-display: swap;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Clash Display';
+        src: url('../../packages/ui/public/fonts/clash-display/ClashDisplay-Semibold.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Clash Display';
+        src: url('../../packages/ui/public/fonts/clash-display/ClashDisplay-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Satoshi';
+        src: url('../../packages/ui/public/fonts/satoshi/Satoshi-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Satoshi';
+        src: url('../../packages/ui/public/fonts/satoshi/Satoshi-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-display: swap;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Satoshi';
+        src: url('../../packages/ui/public/fonts/satoshi/Satoshi-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+        font-style: normal;
+      }
+
+      @theme {
+        --font-display: 'Clash Display', sans-serif;
+        --font-body: 'Satoshi', sans-serif;
+        --color-background: #0a0a0a;
+        --color-surface: #0a0a0a;
+        --color-surface-raised: #171717;
+        --color-foreground: #f5f5f4;
+        --color-foreground-muted: #a8a29e;
+        --color-foreground-subtle: #57534e;
+        --color-primary: #cda45e;
+        --color-primary-foreground: #0a0a0a;
+        --color-border: #262626;
+      }
+
+      body {
+        font-family: var(--font-body);
+      }
+
+      ::selection {
+        background: var(--color-primary);
+        color: var(--color-primary-foreground);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Daymark",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "description": "Daymark is a local-first desktop task app for calm daily planning, completion, and consistency without timers or cloud accounts."
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-[#050505] text-foreground antialiased font-body">
+    <main class="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 py-5 lg:px-8">
+      <header class="flex items-center justify-between rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-4 py-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--color-primary)] bg-[color:var(--color-background)]">
+            <span class="text-sm font-black tracking-[0.35em] text-[color:var(--color-primary-foreground)]">D</span>
+          </div>
+          <div>
+            <p class="text-sm font-semibold tracking-[0.2em] text-foreground">DAYMARK</p>
+            <p class="text-xs text-foreground-muted">local-first task app</p>
+          </div>
+        </div>
+
+        <nav class="hidden items-center gap-6 text-sm text-foreground-muted md:flex">
+          <a href="#why" class="transition hover:text-foreground">Why</a>
+          <a href="#features" class="transition hover:text-foreground">Features</a>
+          <a href="#principles" class="transition hover:text-foreground">Principles</a>
+          <a href="#download" class="transition hover:text-foreground">Download</a>
+        </nav>
+      </header>
+
+      <section class="grid flex-1 items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+        <div class="max-w-2xl">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-4 py-2 text-xs font-medium tracking-[0.18em] text-foreground-muted">
+            <span class="h-2 w-2 rounded-full bg-[color:var(--color-primary)]"></span>
+            TASKS, NOT TIMERS
+          </div>
+
+          <h1 class="font-display max-w-xl text-5xl font-black tracking-[-0.04em] text-foreground sm:text-6xl lg:text-7xl">
+            A calm place to
+            <span class="text-[color:var(--color-primary)]">plan</span>,
+            <span class="text-[color:var(--color-primary)]">finish</span>, and
+            <span class="text-[color:var(--color-primary)]">stay consistent</span>.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-lg leading-8 text-foreground-muted sm:text-xl">
+            Daymark is a local-first desktop task app for people who want a private, offline workflow that helps them act on plans every day without cloud accounts, timers, or productivity pressure.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#download"
+              class="inline-flex items-center justify-center rounded-lg border border-[color:var(--color-primary)] bg-[color:var(--color-primary)] px-6 py-3 text-sm font-semibold text-[color:var(--color-primary-foreground)] transition hover:bg-transparent hover:text-[color:var(--color-primary)]"
+            >
+              Download Daymark
+            </a>
+            <a
+              href="#why"
+              class="inline-flex items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-6 py-3 text-sm font-semibold text-foreground transition hover:border-[color:var(--color-primary)] hover:text-[color:var(--color-primary)]"
+            >
+              Why Daymark?
+            </a>
+          </div>
+
+          <div class="mt-10 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-4">
+              <p class="text-xs uppercase tracking-[0.22em] text-foreground-muted">Mode</p>
+              <p class="mt-2 text-lg font-semibold text-foreground">Offline-first</p>
+            </div>
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-4">
+              <p class="text-xs uppercase tracking-[0.22em] text-foreground-muted">Focus</p>
+              <p class="mt-2 text-lg font-semibold text-foreground">Daily tasks</p>
+            </div>
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-4">
+              <p class="text-xs uppercase tracking-[0.22em] text-foreground-muted">Storage</p>
+              <p class="mt-2 text-lg font-semibold text-foreground">Local SQLite</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="relative overflow-hidden rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+            <div class="flex items-center justify-between border-b border-[color:var(--color-border)] pb-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.28em] text-foreground-muted">Tasks</p>
+                <h2 class="font-display mt-2 text-2xl font-semibold text-foreground">What Daymark helps you finish</h2>
+              </div>
+              <div class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-3 py-1 text-xs font-medium text-foreground-muted">
+                Today
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-3">
+              <article class="group flex items-start gap-4 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-4 transition hover:border-[color:var(--color-primary)]">
+                <div class="mt-1 h-3 w-3 rounded-full bg-[color:var(--color-primary)]"></div>
+                <div class="flex-1">
+                  <p class="text-base font-medium text-foreground">Write today&apos;s task list</p>
+                  <p class="mt-1 text-sm text-foreground-muted">Organize work by date and keep the flow clear.</p>
+                </div>
+                <div class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-3 py-1 text-xs text-foreground-muted">Task</div>
+              </article>
+
+              <article class="group flex items-start gap-4 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-4 transition hover:border-[color:var(--color-primary)]">
+                <div class="mt-1 h-3 w-3 rounded-full bg-[color:var(--color-foreground-subtle)]"></div>
+                <div class="flex-1">
+                  <p class="text-base font-medium text-foreground">Mark tasks complete</p>
+                  <p class="mt-1 text-sm text-foreground-muted">Finish them fast with one click or the menu.</p>
+                </div>
+                <div class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-3 py-1 text-xs text-foreground-muted">Action</div>
+              </article>
+
+              <article class="group flex items-start gap-4 rounded-xl border border-dashed border-[color:var(--color-border)] bg-[color:var(--color-background)] p-4 transition hover:border-[color:var(--color-primary)]">
+                <div class="mt-1 h-3 w-3 rounded-full bg-[color:var(--color-foreground-subtle)]"></div>
+                <div class="flex-1">
+                  <p class="text-base font-medium text-foreground">See what remains</p>
+                  <p class="mt-1 text-sm text-foreground-muted">Keep the list calm, clear, and focused on today.</p>
+                </div>
+                <div class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-3 py-1 text-xs text-foreground-muted">View</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="grid gap-6 border-t border-[color:var(--color-border)] py-16 lg:grid-cols-2">
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-foreground-muted">Why Daymark</p>
+          <h2 class="font-display mt-3 text-3xl font-bold tracking-[-0.03em] text-foreground">
+            In the age of AI, Daymark gives you a quiet place to actually do the work.
+          </h2>
+        </div>
+        <div class="space-y-4 text-base leading-8 text-foreground-muted">
+          <p>
+            AI can generate plans, lists, and ideas. Daymark is for the next step: turning those plans into completed tasks without clutter, pressure, or a system that gets in your way.
+          </p>
+          <p>
+            It stays private, local, and offline so the app feels calm instead of noisy.
+          </p>
+        </div>
+      </section>
+
+      <section id="features" class="grid gap-4 border-t border-[color:var(--color-border)] py-16 md:grid-cols-2 xl:grid-cols-4">
+        <article class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+          <p class="text-xs uppercase tracking-[0.24em] text-foreground-muted">01</p>
+          <h3 class="mt-3 font-display text-xl font-semibold text-foreground">Tasks by date</h3>
+          <p class="mt-3 text-sm leading-7 text-foreground-muted">See what matters today, tomorrow, or any day you choose.</p>
+        </article>
+        <article class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+          <p class="text-xs uppercase tracking-[0.24em] text-foreground-muted">02</p>
+          <h3 class="mt-3 font-display text-xl font-semibold text-foreground">Consistency dashboard</h3>
+          <p class="mt-3 text-sm leading-7 text-foreground-muted">Track streaks, active days, and completion without timers.</p>
+        </article>
+        <article class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+          <p class="text-xs uppercase tracking-[0.24em] text-foreground-muted">03</p>
+          <h3 class="mt-3 font-display text-xl font-semibold text-foreground">Local SQLite storage</h3>
+          <p class="mt-3 text-sm leading-7 text-foreground-muted">Your data stays on your device and can be backed up anytime.</p>
+        </article>
+        <article class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+          <p class="text-xs uppercase tracking-[0.24em] text-foreground-muted">04</p>
+          <h3 class="mt-3 font-display text-xl font-semibold text-foreground">Fast task actions</h3>
+          <p class="mt-3 text-sm leading-7 text-foreground-muted">Click the dot, use the menu, or edit from the row itself.</p>
+        </article>
+      </section>
+
+      <section id="updates" class="border-t border-[color:var(--color-border)] py-16">
+        <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-foreground-muted">Latest update</p>
+            <h2 class="font-display mt-3 text-3xl font-bold tracking-[-0.03em] text-foreground">Built for task focus, local storage, and a calm desktop flow.</h2>
+            <p class="mt-4 max-w-xl text-base leading-8 text-foreground-muted">
+              Daymark now centers the daily task list, keeps data in local SQLite, and uses a UI that stays quiet while helping users finish what they planned.
+            </p>
+          </div>
+          <div class="grid gap-3">
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-4 py-4">
+              <p class="text-sm font-semibold text-foreground">Phase 1 focus</p>
+              <p class="mt-1 text-sm leading-7 text-foreground-muted">Task entry, completion, calendar flow, and daily consistency.</p>
+            </div>
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-4 py-4">
+              <p class="text-sm font-semibold text-foreground">Local data</p>
+              <p class="mt-1 text-sm leading-7 text-foreground-muted">SQLite lives on the device, with export and import for safety.</p>
+            </div>
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-4 py-4">
+              <p class="text-sm font-semibold text-foreground">Open source ready</p>
+              <p class="mt-1 text-sm leading-7 text-foreground-muted">Clean landing page, clear product direction, and a simple install path next.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="principles" class="border-t border-[color:var(--color-border)] py-16">
+        <div class="max-w-3xl">
+          <p class="text-xs uppercase tracking-[0.3em] text-foreground-muted">Product principles</p>
+          <h2 class="font-display mt-3 text-3xl font-bold tracking-[-0.03em] text-foreground">Track tasks, not time.</h2>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+              <h3 class="font-display font-semibold text-foreground">Completion over hours</h3>
+              <p class="mt-2 text-sm leading-7 text-foreground-muted">Daymark measures progress by what you finish, not how long you sit.</p>
+            </div>
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+              <h3 class="font-display font-semibold text-foreground">Calm over pressure</h3>
+              <p class="mt-2 text-sm leading-7 text-foreground-muted">No timers, no rigid productivity score, no noise.</p>
+            </div>
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+              <h3 class="font-display font-semibold text-foreground">Local over cloud</h3>
+              <p class="mt-2 text-sm leading-7 text-foreground-muted">Everything stays offline and private unless you export it.</p>
+            </div>
+            <div class="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-5">
+              <h3 class="font-display font-semibold text-foreground">Simple over complicated</h3>
+              <p class="mt-2 text-sm leading-7 text-foreground-muted">The app should feel obvious on day one and useful on day one hundred.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="download" class="border-t border-[color:var(--color-border)] py-16">
+        <div class="flex flex-col gap-6 rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-background)] p-7 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.28em] text-foreground-muted">Download</p>
+            <h2 class="font-display mt-3 text-3xl font-bold text-foreground">Get the first Daymark build when it ships.</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-7 text-foreground-muted">
+              Add your release link here once you publish the desktop installer. This section is ready for GitHub Releases, direct downloads, or a future release page.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a href="#" class="inline-flex items-center justify-center rounded-lg border border-[color:var(--color-primary)] bg-[color:var(--color-primary)] px-6 py-3 text-sm font-semibold text-[color:var(--color-primary-foreground)] transition hover:bg-transparent hover:text-[color:var(--color-primary)]">
+              Download beta
+            </a>
+            <a href="#" class="inline-flex items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-background)] px-6 py-3 text-sm font-semibold text-foreground transition hover:border-[color:var(--color-primary)] hover:text-[color:var(--color-primary)]">
+              View source
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="flex flex-col gap-4 border-t border-[color:var(--color-border)] py-8 text-sm text-foreground-muted md:flex-row md:items-center md:justify-between">
+        <p>Daymark is desktop-only, local-first, and open source.</p>
+        <p>MIT License.</p>
+      </footer>
+    </main>
+  </body>
+</html>

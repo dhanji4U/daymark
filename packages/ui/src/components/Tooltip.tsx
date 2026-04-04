@@ -36,7 +36,6 @@ export function Tooltip({ id, ...props }: TooltipProps) {
                 padding: '8px 12px',
                 fontSize: '12px',
                 fontFamily: 'var(--font-body)',
-                boxShadow: 'var(--shadow-lg)',
                 zIndex: 9999,
                 ...props.style,
             }}

@@ -18,7 +18,7 @@ export const Sidebar = () => {
                     transition={{ duration: 0.5 }}
                     className="flex items-center gap-3"
                 >
-                    <div className="h-8 w-8 rounded-lg bg-linear-to-br from-primary to-primary/50 flex items-center justify-center shadow-lg shadow-primary/20">
+                    <div className="h-8 w-8 rounded-lg bg-linear-to-br from-primary to-primary/50 flex items-center justify-center">
                         {/* Simple Logo Placeholder */}
                         <div className="h-4 w-4 bg-white rounded-sm" />
                     </div>
@@ -39,7 +39,7 @@ export const Sidebar = () => {
                             <div className={cn(
                                 "relative flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all duration-300 overflow-hidden",
                                 isActive
-                                    ? "text-primary bg-primary/10 shadow-inner"
+                                    ? "text-primary bg-primary/10"
                                     : "text-foreground-muted hover:text-foreground hover:bg-white/5"
                             )}>
                                 {isActive && (
@@ -56,7 +56,7 @@ export const Sidebar = () => {
                                 <span className="relative z-10">{item.label}</span>
 
                                 {isActive && (
-                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full shadow-[0_0_10px_purple]" />
+                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full" />
                                 )}
                             </div>
                         </Link>

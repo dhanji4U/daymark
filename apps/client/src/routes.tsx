@@ -6,6 +6,7 @@ import { ErrorBoundary } from "./ErrorBoundary";
 
 const DashboardPage = lazy(() => import("./pages/dashboard"));
 const TaskPage = lazy(() => import("./pages/task"));
+const SettingsPage = lazy(() => import("./pages/settings"));
 const NotFoundPage = lazy(() => import("./pages/NotFound"));
 
 const router = createBrowserRouter([
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
             {
                 path: "task",
                 element: <TaskPage />
+            },
+            {
+                path: "settings",
+                element: <SettingsPage />
             },
             // {
             //     path: "about",

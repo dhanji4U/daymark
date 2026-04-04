@@ -4,18 +4,19 @@ export interface CreateTaskInput {
     userId?: string;
 }
 
+export type TaskStatus = "pending" | "completed";
+
 export interface Task {
     id: string;
     title: string;
     date: string;
     userId: string;
-    status: "pending" | "completed";
+    status: TaskStatus;
     isDeleted: boolean;
 }
 
-export interface TaskResponse {
-    id: string;
-    title: string;
-    date: string;
-    status: string;
+export interface UpdateTaskInput {
+    title?: string;
+    status?: TaskStatus;
+    isDeleted?: boolean;
 }

@@ -1,7 +1,5 @@
-# Tauri + React + Typescript
+# Daymark Client
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+This package contains the React UI and Tauri shell for Daymark.
 
-## Recommended IDE Setup
-
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+For setup, shortcuts, and project overview, see the root [README](../../README.md).

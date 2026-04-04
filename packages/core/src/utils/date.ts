@@ -37,7 +37,6 @@ export function getCalendarDate(date: CalendarDate): CalendarDate {
 }
 
 export function getStartOfYear(): CalendarDate {
-    const now = today(getLocalTimeZone());
     return new CalendarDate(2026, 1, 1);
 }
 
