@@ -66,7 +66,7 @@ export const Sidebar = () => {
 
             <div className="p-6 border-t border-white/5 relative z-10">
                 <div className="text-xs font-mono text-foreground-muted/50 text-center">
-                    v0.1.0-beta
+                    v0.2.0-beta
                 </div>
             </div>
         </aside>

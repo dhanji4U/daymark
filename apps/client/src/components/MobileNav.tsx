@@ -85,7 +85,7 @@ export const MobileNav = ({ isOpen, onOpenChange }: MobileNavProps) => {
 
                             <div className="mt-auto pt-6 border-t border-white/5">
                                 <p className="text-sm text-foreground-muted/50 font-mono text-center">
-                                    Daymark Mobile v0.1.0
+                                    Daymark Mobile v0.2.0
                                 </p>
                             </div>
                         </>
