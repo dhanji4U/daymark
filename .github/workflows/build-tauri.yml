@@ -1,0 +1,95 @@
+name: Build Daymark
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - "v*"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Setup Node.js ─────────────────────────────────────────────────────
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # ── 3. Setup pnpm ────────────────────────────────────────────────────────
+      - name: Setup pnpm
+        run: npm install -g pnpm@10.28.0
+
+      # ── 4. Setup Rust ────────────────────────────────────────────────────────
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      # ── 5. Cache Rust build ──────────────────────────────────────────────────
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./apps/client/src-tauri -> target"
+
+      # ── 6. Install Linux system dependencies ─────────────────────────────────
+      - name: Install Linux system dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev
+
+      # ── 7. Install all workspace dependencies ────────────────────────────────
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ── 8. Build Tauri desktop app (tagged release) ──────────────────────────
+      - name: Build Daymark (release)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: tauri-apps/tauri-action@v0.6.2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/client
+          tauriScript: pnpm tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: "Daymark ${{ github.ref_name }}"
+          releaseBody: |
+            ## Daymark ${{ github.ref_name }}
+
+            ### Downloads
+            - **Windows**: `.msi` / `.exe` installer
+            - **Linux**: `.deb` / `.AppImage`
+          releaseDraft: true
+          prerelease: false
+
+      # ── 9. Build Tauri desktop app (CI only) ────────────────────────────────
+      - name: Build Daymark (CI)
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        run: pnpm --filter @daymark/client tauri build
+
+      # ── 10. Upload build artifacts (CI only) ────────────────────────────────
+      - name: Upload artifacts
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: daymark-${{ runner.os == 'Linux' && 'linux' || 'windows' }}-${{ github.sha }}
+          path: apps/client/src-tauri/target/release/bundle/
