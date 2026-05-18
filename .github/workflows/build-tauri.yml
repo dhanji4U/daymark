@@ -78,7 +78,7 @@ jobs:
             ### Downloads
             - **Windows**: `.msi` / `.exe` installer
             - **Linux**: `.deb` / `.AppImage`
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
 
       # ── 9. Build Tauri desktop app (CI only) ────────────────────────────────
